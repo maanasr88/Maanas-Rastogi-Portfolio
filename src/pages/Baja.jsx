@@ -36,6 +36,13 @@ const NEXT = [
   { t: 'Live-streamed practice', d: 'Stream practice sessions so every member can watch even when they can’t be there, and keep the video as a record.' },
 ]
 
+// Competition 2 overview tile
+const COMP2 = {
+  to: '/team/baja-racing/daq-harness-pdb',
+  image: img('/images/baja-racing/car-144/car-fl-34.webp'),
+  position: 'center 45%',
+}
+
 const FACTS = [
   { k: 'Role', v: 'Electronics Lead' },
   { k: 'Since', v: 'Aug 2025' },
@@ -84,20 +91,36 @@ export default function Baja() {
               <h2 id="baja-overview-title" className="section-title">The <span className="serif">whole</span> picture</h2>
             </div>
           </div>
-          <Link to="/team/baja-racing" className="tile tile-lg baja-overview-tile">
-            <div className="tile-media">
-              <img src={img('/images/baja-racing/competition/team-photo.jpg')} alt="" loading="lazy" decoding="async" style={{ objectPosition: 'center 40%' }} />
-            </div>
-            <span className="tile-des mono">LBR · Overview</span>
-            <div className="tile-body">
-              <p className="tile-org mono">Longhorn Baja Racing · Electronics Lead</p>
-              <h3 className="tile-title">Vehicle electronics lead: the full case study</h3>
-              <p className="tile-summary">
-                Power distribution, the dashboard, the virtual driving coach, control algorithms and
-                how I run the electronics team.
-              </p>
-            </div>
-          </Link>
+          <div className="baja-overview-stack">
+            <Link to="/team/baja-racing" className="tile tile-lg baja-overview-tile">
+              <div className="tile-media">
+                <img src={img('/images/baja-racing/competition/team-photo.jpg')} alt="" loading="lazy" decoding="async" style={{ objectPosition: 'center 40%' }} />
+              </div>
+              <span className="tile-des mono">Competition 1 · Aug – Sep</span>
+              <div className="tile-body">
+                <p className="tile-org mono">Longhorn Baja Racing · Car 185 · Electronics Lead</p>
+                <h3 className="tile-title">Competition 1: the first car, wired end to end</h3>
+                <p className="tile-summary">
+                  Power distribution, the dashboard, the virtual driving coach, control algorithms and
+                  how I run the electronics team.
+                </p>
+              </div>
+            </Link>
+            <Link to={COMP2.to} className="tile tile-lg baja-overview-tile">
+              <div className="tile-media baja-comp2-media">
+                <img src={COMP2.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: COMP2.position }} />
+              </div>
+              <span className="tile-des mono">Competition 2 · Oct – Mar</span>
+              <div className="tile-body">
+                <p className="tile-org mono">Longhorn Baja Racing · Car 144 · Electronics Lead</p>
+                <h3 className="tile-title">Competition 2: a data system for the whole car</h3>
+                <p className="tile-summary">
+                  One CAN trunk, a fused power distribution board and sensor boards at every corner,
+                  built so every subteam gets real data from testing.
+                </p>
+              </div>
+            </Link>
+          </div>
         </div>
       </section>
 
