@@ -10,7 +10,8 @@ export default function TelemetryLink() {
     <DetailPage
       backTo="/baja"
       backLabel="All Baja work"
-      tag="Baja GM-Electronics Research · Sensor Suite"
+      tag="Longhorn Baja Racing · Competition 1 · Sensor Research"
+      status="research"
       title="Wireless Telemetry Link"
       icon={<IconRadio />}
       software={['LoRa (RFM95W)', 'ESP32']}

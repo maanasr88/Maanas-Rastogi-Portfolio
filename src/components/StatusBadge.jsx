@@ -2,6 +2,7 @@ const CONFIG = {
   'in-progress': { badgeClass: 'in-progress-badge', dotClass: 'in-progress-dot', label: 'In Progress' },
   'coming-soon': { badgeClass: 'coming-soon-badge', dotClass: 'coming-soon-dot', label: 'Coming Soon' },
   'hiatus':      { badgeClass: 'hiatus-badge',      dotClass: 'hiatus-dot',      label: 'On Hiatus' },
+  'research':    { badgeClass: 'research-badge',    dotClass: 'research-dot',    label: 'Research' },
   'nda':         { badgeClass: 'nda-badge',         label: 'NDA' },
 }
 

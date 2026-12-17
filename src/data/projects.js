@@ -217,8 +217,8 @@ export const featuredProjects = projects.filter(p => p.featured)
 // Experience timeline: roles with dates, newest first
 // Baja work is grouped into season folders, one per competition build cycle
 export const bajaSeasons = [
-  { id: 'comp1', code: 'C1', label: 'Competition 1', period: 'August – September', blurb: 'The first car: sensor research, prototypes and the boards that went to competition.' },
-  { id: 'comp2', code: 'C2', label: 'Competition 2', period: 'October – March', blurb: 'The next car: a CAN-based data system with a fused power board and sensor boards at every corner.' },
+  { id: 'comp1', code: 'C1', label: 'Competition 1', period: 'August – September', badge: 'Research', blurb: 'The first-year car. Everything here was research: each sensor and system was studied, scored against the Baja SAE rulebook and our requirements, and prototyped on the bench to inform the next car.' },
+  { id: 'comp2', code: 'C2', label: 'Competition 2', period: 'October – March', blurb: 'The next car: a CAN-based data system with a fused power board and sensor boards at every corner, plus the wheel dashboard and shop tools.' },
 ]
 
 // Every sub-project inside the Baja case study, also counted in the homepage total
@@ -230,9 +230,12 @@ export const bajaSubprojects = [
   { to: '/team/baja-racing/driver-input-telemetry', season: 'comp1',      title: 'Driver Input Telemetry',         desc: 'Pedal-box potentiometer and CAN bus module logging throttle and brake activity in real time.', image: img('/images/baja-racing/driver-inputs/system-wiring.jpg') },
   { to: '/team/baja-racing/suspension-position-sensor', season: 'comp1',  title: 'Suspension Position Sensor',     desc: 'Linear potentiometer travel sensing for a semi-active suspension, accurate to ±10mm.', image: img('/images/baja-racing/suspension/suspension-assembly-diagram.svg') },
   { to: '/team/baja-racing/telemetry-link', season: 'comp1',              title: 'Wireless Telemetry Link',        desc: '915 MHz LoRa radio link carrying sensor data from the car to a pit-side dashboard.', image: img('/images/baja-racing/telemetry/signal-flow.jpg') },
-  { to: '/team/baja-racing/steering-wheel-dashboard', season: 'comp1',   title: 'Steering Wheel Dashboard PCB',   desc: 'Double-sided carrier board putting a 2.8" TFT, thumb buttons and status LEDs on the wheel, with an ESP32-S3 on the hub side fed over ESP-NOW.', image: img('/images/baja-racing/steering-wheel/wheel-dash-rev-e-layout.png'), imageStyle: { objectPosition: 'center top' } },
-  { to: '/team/baja-racing/nfc-tracker', season: 'comp1',                 title: 'NFC Tracker — Shop Tap Station', desc: 'ESP32-S3 + PN532 NFC reader with a touch display and D-pad, for tapping a tool, part, or team card to pull up its record.', image: img('/images/baja-racing/nfc-tracker/board-layout-render.jpg'), imageStyle: { objectPosition: 'center 15%' } },
-  { to: '/team/baja-racing/daq-harness-pdb', season: 'comp2', title: 'DAQ Harness & Power Distribution', desc: 'One CAN trunk, a 10-output fused power board and ESP32 sensor boards on every upright, each in SMD and through-hole builds.', image: img('/images/baja-racing/daq-harness/pdb_smd_iso.jpg') },
+  { to: '/team/baja-racing/data-system-architecture', season: 'comp2', title: 'Data System Architecture', desc: 'One CAN trunk past every corner and a fused power star from the PDB: 11 nodes, ~16 W, one connector per board.', image: img('/images/baja-racing/daq-harness/system-diagram.svg'), imageStyle: { objectFit: 'contain', background: '#fff' } },
+  { to: '/team/baja-racing/power-distribution-board', season: 'comp2', title: 'Power Distribution Board', desc: '9–14.6 V in, ten fused Deutsch outputs, reverse-battery protection and an INA226 current monitor, in SMD and THT builds.', image: img('/images/baja-racing/daq-harness/pdb_smd_iso.jpg') },
+  { to: '/team/baja-racing/upright-corner-board', season: 'comp2', title: 'Upright Corner Board', desc: 'ESP32-C5 on every upright with a ±32 g IMU, Hall wheel speed and IR brake temperature, reporting over CAN.', image: img('/images/baja-racing/daq-harness/up_smt_iso.jpg') },
+  { to: '/team/baja-racing/wiring-harness', season: 'comp2', title: 'Wiring Harness', desc: 'Sealed Deutsch connectors, a fused feed per board, CAN tees on the frame and routing built for suspension travel.', image: img('/images/baja-racing/car-144/side.webp'), imageStyle: { objectFit: 'contain', background: '#000', padding: '12px 12px 40%' } },
+  { to: '/team/baja-racing/steering-wheel-dashboard', season: 'comp2',   title: 'Steering Wheel Dashboard PCB',   desc: 'Double-sided carrier board putting a 2.8" TFT, thumb buttons and status LEDs on the wheel, with an ESP32-S3 on the hub side fed over ESP-NOW.', image: img('/images/baja-racing/steering-wheel/wheel-dash-rev-e-layout.png'), imageStyle: { objectPosition: 'center top' } },
+  { to: '/team/baja-racing/nfc-tracker', season: 'comp2',                 title: 'NFC Tracker — Shop Tap Station', desc: 'ESP32-S3 + PN532 NFC reader with a touch display and D-pad, for tapping a tool, part, or team card to pull up its record.', image: img('/images/baja-racing/nfc-tracker/board-layout-render.jpg'), imageStyle: { objectPosition: 'center 15%' } },
 ]
 
 // Projects counted on the homepage: each Baja sub-project counts on its own

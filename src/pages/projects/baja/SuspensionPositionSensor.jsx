@@ -10,7 +10,8 @@ export default function SuspensionPositionSensor() {
     <DetailPage
       backTo="/baja"
       backLabel="All Baja work"
-      tag="Baja GM-Electronics Research · Sensor Suite"
+      tag="Longhorn Baja Racing · Competition 1 · Sensor Research"
+      status="research"
       title="Suspension Position Sensor"
       icon={<IconSuspension />}
       software={['Linear Potentiometers', 'ESP32 ADC']}

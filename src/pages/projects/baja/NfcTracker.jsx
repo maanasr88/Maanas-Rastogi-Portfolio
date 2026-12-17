@@ -26,7 +26,7 @@ export default function NfcTracker() {
       toc={toc}
       backTo="/baja"
       backLabel="All Baja work"
-      tag="Longhorn Baja Racing · Electronics Team Tool"
+      tag="Longhorn Baja Racing · Competition 2 · Electronics Team Tool"
       status="coming-soon"
       title="NFC Tracker — Shop Tap Station"
       icon={<IconNfc />}

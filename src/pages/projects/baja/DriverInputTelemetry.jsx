@@ -18,7 +18,8 @@ export default function DriverInputTelemetry() {
         toc={toc}
         backTo="/baja"
         backLabel="All Baja work"
-        tag="Baja GM-Electronics Research · Sensor Suite"
+        tag="Longhorn Baja Racing · Competition 1 · Sensor Research"
+        status="research"
         title="Driver Input Telemetry (Pedal Box)"
         icon={<IconPedal />}
         software={['LTspice', 'ESP32', 'CAN Bus (MCP2515)']}
