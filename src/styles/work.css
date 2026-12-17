@@ -328,6 +328,10 @@
 .baja-hero { margin-top: 0; aspect-ratio: 21 / 8; }
 
 .baja-overview-tile { min-height: 460px; }
+.baja-overview-stack { display: grid; gap: var(--space-4); }
+/* The car-144 render sits on black: keep it whole and right of the tile text */
+.baja-comp2-media { background: #000; }
+.baja-comp2-media img { object-fit: contain; object-position: right center !important; }
 
 /* Season folders: each competition's work sits in its own collapsible folder */
 .baja-seasons { display: grid; gap: var(--space-5); }
