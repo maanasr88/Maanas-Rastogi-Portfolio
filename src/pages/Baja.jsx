@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { bajaSubprojects } from '../data/projects'
+import { bajaSubprojects, bajaSeasons } from '../data/projects'
 import img from '../img'
 
 // Baja hub: everything I've built for Longhorn Baja Racing in one place
@@ -138,19 +138,40 @@ export default function Baja() {
               </p>
             </div>
           </div>
-          <div className="work-grid baja-sub-grid">
-            {bajaSubprojects.map((s, i) => (
-              <Link key={s.to} to={s.to} className="tile tile-sm baja-sub-tile">
-                <div className="tile-media">
-                  <img src={s.image} alt="" loading="lazy" decoding="async" style={s.imageStyle} />
-                </div>
-                <span className="tile-des mono">B{i + 1}</span>
-                <div className="tile-body">
-                  <h3 className="tile-title">{s.title}</h3>
-                  <p className="tile-summary">{s.desc}</p>
-                </div>
-              </Link>
-            ))}
+          <div className="baja-seasons">
+            {bajaSeasons.map(season => {
+              const items = bajaSubprojects.filter(s => s.season === season.id)
+              return (
+                <details key={season.id} className="baja-season" open>
+                  <summary className="baja-season-tab">
+                    <span className="baja-season-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" /></svg>
+                    </span>
+                    <span className="baja-season-name">
+                      <span className="mono baja-season-period">{season.period}</span>
+                      <span className="baja-season-label">{season.label}</span>
+                    </span>
+                    <span className="mono baja-season-count">{items.length} {items.length === 1 ? 'project' : 'projects'}</span>
+                    <span className="baja-season-chev" aria-hidden="true">▾</span>
+                  </summary>
+                  <p className="baja-season-blurb">{season.blurb}</p>
+                  <div className="work-grid baja-sub-grid">
+                    {items.map((s, i) => (
+                      <Link key={s.to} to={s.to} className="tile tile-sm baja-sub-tile">
+                        <div className="tile-media">
+                          <img src={s.image} alt="" loading="lazy" decoding="async" style={s.imageStyle} />
+                        </div>
+                        <span className="tile-des mono">{season.code}·{String(i + 1).padStart(2, '0')}</span>
+                        <div className="tile-body">
+                          <h3 className="tile-title">{s.title}</h3>
+                          <p className="tile-summary">{s.desc}</p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              )
+            })}
           </div>
         </div>
       </section>
