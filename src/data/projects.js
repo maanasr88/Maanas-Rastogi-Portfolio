@@ -215,17 +215,24 @@ export const projects = [
 export const featuredProjects = projects.filter(p => p.featured)
 
 // Experience timeline: roles with dates, newest first
+// Baja work is grouped into season folders, one per competition build cycle
+export const bajaSeasons = [
+  { id: 'comp1', code: 'C1', label: 'Competition 1', period: 'August – September', blurb: 'The first car: sensor research, prototypes and the boards that went to competition.' },
+  { id: 'comp2', code: 'C2', label: 'Competition 2', period: 'October – March', blurb: 'The next car: a CAN-based data system with a fused power board and sensor boards at every corner.' },
+]
+
 // Every sub-project inside the Baja case study, also counted in the homepage total
 export const bajaSubprojects = [
-  { to: '/team/baja-racing/fuel-level-indicator',       title: 'Fuel Level Indicator',          desc: 'Turbine flow meter with a built-in Hall-effect sensor, measuring consumption without modifying the fuel tank.', image: img('/images/baja-racing/fuel-level/turbine-flow-meter.jpg') },
-  { to: '/team/baja-racing/rpm-sensor',                  title: 'RPM Sensor',                    desc: 'Contactless Hall-effect wheel-speed sensing rated to ±2% accuracy from 0–2,000 RPM.', image: img('/images/baja-racing/rpm-sensor/hall-effect-circuit.jpg') },
-  { to: '/team/baja-racing/engine-temperature-sensing',  title: 'Engine Temperature Sensing',     desc: 'Redundant RTD array read through MAX31865 breakouts, with threshold-based driver warnings.', image: img('/images/baja-racing/engine-temp/esp32-rtd-wiring.jpg') },
-  { to: '/team/baja-racing/imu-gps',                     title: 'IMU / GPS Vehicle Tracking',     desc: 'Kalman-filtered IMU + GPS fusion to track vehicle position, acceleration, and driver response.', image: img('/images/baja-racing/imu-gps/wiring-diagram.jpg') },
-  { to: '/team/baja-racing/driver-input-telemetry',      title: 'Driver Input Telemetry',         desc: 'Pedal-box potentiometer and CAN bus module logging throttle and brake activity in real time.', image: img('/images/baja-racing/driver-inputs/system-wiring.jpg') },
-  { to: '/team/baja-racing/suspension-position-sensor',  title: 'Suspension Position Sensor',     desc: 'Linear potentiometer travel sensing for a semi-active suspension, accurate to ±10mm.', image: img('/images/baja-racing/suspension/suspension-assembly-diagram.svg') },
-  { to: '/team/baja-racing/telemetry-link',              title: 'Wireless Telemetry Link',        desc: '915 MHz LoRa radio link carrying sensor data from the car to a pit-side dashboard.', image: img('/images/baja-racing/telemetry/signal-flow.jpg') },
-  { to: '/team/baja-racing/steering-wheel-dashboard',   title: 'Steering Wheel Dashboard PCB',   desc: 'Double-sided carrier board putting a 2.8" TFT, thumb buttons and status LEDs on the wheel, with an ESP32-S3 on the hub side fed over ESP-NOW.', image: img('/images/baja-racing/steering-wheel/wheel-dash-rev-e-layout.png'), imageStyle: { objectPosition: 'center top' } },
-  { to: '/team/baja-racing/nfc-tracker',                 title: 'NFC Tracker — Shop Tap Station', desc: 'ESP32-S3 + PN532 NFC reader with a touch display and D-pad, for tapping a tool, part, or team card to pull up its record.', image: img('/images/baja-racing/nfc-tracker/board-layout-render.jpg'), imageStyle: { objectPosition: 'center 15%' } },
+  { to: '/team/baja-racing/fuel-level-indicator', season: 'comp1',       title: 'Fuel Level Indicator',          desc: 'Turbine flow meter with a built-in Hall-effect sensor, measuring consumption without modifying the fuel tank.', image: img('/images/baja-racing/fuel-level/turbine-flow-meter.jpg') },
+  { to: '/team/baja-racing/rpm-sensor', season: 'comp1',                  title: 'RPM Sensor',                    desc: 'Contactless Hall-effect wheel-speed sensing rated to ±2% accuracy from 0–2,000 RPM.', image: img('/images/baja-racing/rpm-sensor/hall-effect-circuit.jpg') },
+  { to: '/team/baja-racing/engine-temperature-sensing', season: 'comp1',  title: 'Engine Temperature Sensing',     desc: 'Redundant RTD array read through MAX31865 breakouts, with threshold-based driver warnings.', image: img('/images/baja-racing/engine-temp/esp32-rtd-wiring.jpg') },
+  { to: '/team/baja-racing/imu-gps', season: 'comp1',                     title: 'IMU / GPS Vehicle Tracking',     desc: 'Kalman-filtered IMU + GPS fusion to track vehicle position, acceleration, and driver response.', image: img('/images/baja-racing/imu-gps/wiring-diagram.jpg') },
+  { to: '/team/baja-racing/driver-input-telemetry', season: 'comp1',      title: 'Driver Input Telemetry',         desc: 'Pedal-box potentiometer and CAN bus module logging throttle and brake activity in real time.', image: img('/images/baja-racing/driver-inputs/system-wiring.jpg') },
+  { to: '/team/baja-racing/suspension-position-sensor', season: 'comp1',  title: 'Suspension Position Sensor',     desc: 'Linear potentiometer travel sensing for a semi-active suspension, accurate to ±10mm.', image: img('/images/baja-racing/suspension/suspension-assembly-diagram.svg') },
+  { to: '/team/baja-racing/telemetry-link', season: 'comp1',              title: 'Wireless Telemetry Link',        desc: '915 MHz LoRa radio link carrying sensor data from the car to a pit-side dashboard.', image: img('/images/baja-racing/telemetry/signal-flow.jpg') },
+  { to: '/team/baja-racing/steering-wheel-dashboard', season: 'comp1',   title: 'Steering Wheel Dashboard PCB',   desc: 'Double-sided carrier board putting a 2.8" TFT, thumb buttons and status LEDs on the wheel, with an ESP32-S3 on the hub side fed over ESP-NOW.', image: img('/images/baja-racing/steering-wheel/wheel-dash-rev-e-layout.png'), imageStyle: { objectPosition: 'center top' } },
+  { to: '/team/baja-racing/nfc-tracker', season: 'comp1',                 title: 'NFC Tracker — Shop Tap Station', desc: 'ESP32-S3 + PN532 NFC reader with a touch display and D-pad, for tapping a tool, part, or team card to pull up its record.', image: img('/images/baja-racing/nfc-tracker/board-layout-render.jpg'), imageStyle: { objectPosition: 'center 15%' } },
+  { to: '/team/baja-racing/daq-harness-pdb', season: 'comp2', title: 'DAQ Harness & Power Distribution', desc: 'One CAN trunk, a 10-output fused power board and ESP32 sensor boards on every upright, each in SMD and through-hole builds.', image: img('/images/baja-racing/daq-harness/pdb_smd_iso.jpg') },
 ]
 
 // Projects counted on the homepage: each Baja sub-project counts on its own
