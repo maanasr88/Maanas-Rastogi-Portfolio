@@ -39,7 +39,7 @@ const NEXT = [
 
 // Competition 2 overview tile
 const COMP2 = {
-  to: '/team/baja-racing/data-system-architecture',
+  to: '/team/baja-racing/competition-2',
   image: img('/images/baja-racing/car-144/car-fl-34.webp'),
   position: 'center 45%',
 }
@@ -58,8 +58,8 @@ export default function Baja() {
         <p className="eyebrow">Longhorn Baja Racing</p>
         <h1 className="page-title">Car 185, <span className="serif">wired</span> end to end</h1>
         <p className="page-lede">
-          I lead electronics for UT Austin&rsquo;s Baja SAE team: power distribution, dashboard hardware,
-          a virtual driving coach and the sensor suite that feeds it. Every board and sensor I&rsquo;ve
+          I lead electronics for UT Austin&rsquo;s Baja SAE team: first-year sensor research, then the
+          power distribution, data system and dashboard hardware it led to. Every board and sensor I&rsquo;ve
           worked on is below.
         </p>
         <dl className="baja-facts">
@@ -102,8 +102,7 @@ export default function Baja() {
                 <p className="tile-org mono">Longhorn Baja Racing · Car 185 · Electronics Lead</p>
                 <h3 className="tile-title">Competition 1: researching the first car&rsquo;s electronics</h3>
                 <p className="tile-summary">
-                  Power distribution, the dashboard, the virtual driving coach, control algorithms and
-                  how I run the electronics team.
+                  Sensor research, prototypes, control algorithms and how I run the electronics team.
                 </p>
               </div>
             </Link>
@@ -116,8 +115,8 @@ export default function Baja() {
                 <p className="tile-org mono">Longhorn Baja Racing · Car 144 · Electronics Lead</p>
                 <h3 className="tile-title">Competition 2: a data system for the whole car</h3>
                 <p className="tile-summary">
-                  One CAN trunk, a fused power distribution board and sensor boards at every corner,
-                  built so every subteam gets real data from testing.
+                  Now turning research into physical components: power distribution, a CAN data
+                  system and sensor boards at every corner, so every subteam gets real data.
                 </p>
               </div>
             </Link>

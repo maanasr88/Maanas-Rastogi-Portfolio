@@ -34,7 +34,7 @@ export const projects = [
     featured: true,
     image: img('/images/baja-racing/competition/side-sunset.jpg'),
     imagePosition: 'center 60%',
-    summary: 'Power distribution, dashboard hardware and a virtual driving coach fed by 7+ onboard sensors, for an off-road competition car.',
+    summary: 'First-year sensor research, now turned into hardware: power distribution, a CAN data system and sensor boards at every corner of an off-road competition car.',
     metrics: [
       { value: '65th / 83', label: 'First competition' },
       { value: 'Passed', label: 'Tech inspection' },
