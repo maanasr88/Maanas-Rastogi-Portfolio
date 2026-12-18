@@ -22,7 +22,10 @@ import DriverInputTelemetry from './pages/projects/baja/DriverInputTelemetry'
 import SuspensionPositionSensor from './pages/projects/baja/SuspensionPositionSensor'
 import TelemetryLink from './pages/projects/baja/TelemetryLink'
 import NfcTracker from './pages/projects/baja/NfcTracker'
-import DaqHarnessPdb from './pages/projects/baja/DaqHarnessPdb'
+import DataSystemArchitecture from './pages/projects/baja/daq/DataSystemArchitecture'
+import PowerDistributionBoard from './pages/projects/baja/daq/PowerDistributionBoard'
+import UprightCornerBoard from './pages/projects/baja/daq/UprightCornerBoard'
+import WiringHarness from './pages/projects/baja/daq/WiringHarness'
 import SteeringWheelDashboard from './pages/projects/baja/SteeringWheelDashboard'
 import Neurotech from './pages/projects/Neurotech'
 import RoboticsSociety from './pages/projects/RoboticsSociety'
@@ -69,7 +72,11 @@ const ROUTES = [
   { path: '/team/baja-racing/telemetry-link',            element: <TelemetryLink />,            title: 'Wireless Telemetry Link · Baja Sensor Suite' },
   { path: '/team/baja-racing/steering-wheel-dashboard', element: <SteeringWheelDashboard />, title: 'Steering Wheel Dashboard · Baja Sensor Suite' },
   { path: '/team/baja-racing/nfc-tracker',               element: <NfcTracker />,               title: 'NFC Tracker · Baja Sensor Suite' },
-  { path: '/team/baja-racing/daq-harness-pdb',           element: <DaqHarnessPdb />,            title: 'DAQ Harness & Power Distribution · Baja' },
+  { path: '/team/baja-racing/data-system-architecture',  element: <DataSystemArchitecture />,   title: 'Data System Architecture · Baja Competition 2' },
+  { path: '/team/baja-racing/power-distribution-board',  element: <PowerDistributionBoard />,   title: 'Power Distribution Board · Baja Competition 2' },
+  { path: '/team/baja-racing/upright-corner-board',      element: <UprightCornerBoard />,       title: 'Upright Corner Board · Baja Competition 2' },
+  { path: '/team/baja-racing/wiring-harness',            element: <WiringHarness />,            title: 'Wiring Harness · Baja Competition 2' },
+  { path: '/team/baja-racing/daq-harness-pdb',           element: <Navigate to="/team/baja-racing/data-system-architecture" replace />, title: 'Data System Architecture · Baja Competition 2' },
   { path: '/team/neurotech',                            element: <Neurotech />,                title: 'Longhorn Neurotech · Electric Wheelchair' },
   { path: '/team/robotics-society',                     element: <RoboticsSociety />,          title: 'UT Robotics & Automation Society · Power Electronics' },
   { path: '/projects',                                  element: <Navigate to="/work" replace />, title: 'Work' },

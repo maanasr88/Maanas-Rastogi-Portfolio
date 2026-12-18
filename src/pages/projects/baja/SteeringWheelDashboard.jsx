@@ -27,7 +27,7 @@ export default function SteeringWheelDashboard() {
       toc={toc}
       backTo="/baja"
       backLabel="All Baja work"
-      tag="Longhorn Baja Racing · Steering Wheel Dashboard"
+      tag="Longhorn Baja Racing · Competition 2 · Steering Wheel Dashboard"
       status="in-progress"
       title="Steering Wheel Dashboard PCB"
       icon={<IconCircuitBoard />}

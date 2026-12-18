@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { bajaSubprojects, bajaSeasons } from '../data/projects'
 import img from '../img'
+import StatusBadge from '../components/StatusBadge'
 
 // Baja hub: everything I've built for Longhorn Baja Racing in one place
 
@@ -38,7 +39,7 @@ const NEXT = [
 
 // Competition 2 overview tile
 const COMP2 = {
-  to: '/team/baja-racing/daq-harness-pdb',
+  to: '/team/baja-racing/data-system-architecture',
   image: img('/images/baja-racing/car-144/car-fl-34.webp'),
   position: 'center 45%',
 }
@@ -96,10 +97,10 @@ export default function Baja() {
               <div className="tile-media">
                 <img src={img('/images/baja-racing/competition/team-photo.jpg')} alt="" loading="lazy" decoding="async" style={{ objectPosition: 'center 40%' }} />
               </div>
-              <span className="tile-des mono">Competition 1 · Aug – Sep</span>
+              <span className="tile-des mono">Competition 1 · Aug – Sep · Research</span>
               <div className="tile-body">
                 <p className="tile-org mono">Longhorn Baja Racing · Car 185 · Electronics Lead</p>
-                <h3 className="tile-title">Competition 1: the first car, wired end to end</h3>
+                <h3 className="tile-title">Competition 1: researching the first car&rsquo;s electronics</h3>
                 <p className="tile-summary">
                   Power distribution, the dashboard, the virtual driving coach, control algorithms and
                   how I run the electronics team.
@@ -156,8 +157,8 @@ export default function Baja() {
               <p className="eyebrow">Sub-projects</p>
               <h2 id="baja-subs-title" className="section-title">Every board <span className="serif">and</span> sensor</h2>
               <p className="section-lede">
-                Each one was researched, scored against the Baja SAE rulebook and our requirements,
-                then prototyped and tested before it went on the car.
+                Grouped by competition. The first-year car&rsquo;s work was research; the second
+                car&rsquo;s turns it into boards and a harness designed for the vehicle.
               </p>
             </div>
           </div>
@@ -174,6 +175,7 @@ export default function Baja() {
                       <span className="mono baja-season-period">{season.period}</span>
                       <span className="baja-season-label">{season.label}</span>
                     </span>
+                    {season.badge && <StatusBadge status={season.badge.toLowerCase()} />}
                     <span className="mono baja-season-count">{items.length} {items.length === 1 ? 'project' : 'projects'}</span>
                     <span className="baja-season-chev" aria-hidden="true">▾</span>
                   </summary>

@@ -18,7 +18,8 @@ export default function ImuGps() {
         toc={toc}
         backTo="/baja"
         backLabel="All Baja work"
-        tag="Baja GM-Electronics Research · Sensor Suite"
+        tag="Longhorn Baja Racing · Competition 1 · Sensor Research"
+        status="research"
         title="IMU / GPS Vehicle Tracking"
         icon={<IconSatellite />}
         software={['Kalman Filtering', 'ESP32', 'I²C / UART']}

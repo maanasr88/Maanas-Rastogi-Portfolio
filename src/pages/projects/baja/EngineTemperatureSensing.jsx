@@ -18,7 +18,8 @@ export default function EngineTemperatureSensing() {
         toc={toc}
         backTo="/baja"
         backLabel="All Baja work"
-        tag="Baja GM-Electronics Research · Sensor Suite"
+        tag="Longhorn Baja Racing · Competition 1 · Sensor Research"
+        status="research"
         title="Engine Temperature Sensing"
         icon={<IconThermometer />}
         software={['LTspice', 'ESP32', 'SPI / RTD Sensing']}

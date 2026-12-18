@@ -18,7 +18,8 @@ export default function RpmSensor() {
     <DetailPage
       backTo="/baja"
       backLabel="All Baja work"
-      tag="Baja GM-Electronics Research · Sensor Suite"
+      tag="Longhorn Baja Racing · Competition 1 · Sensor Research"
+      status="research"
       title="RPM Sensor"
       icon={<IconChip />}
       software={['Hall-Effect Sensing', 'CAD Mounting Design']}

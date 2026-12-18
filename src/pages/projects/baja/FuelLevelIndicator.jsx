@@ -19,7 +19,8 @@ export default function FuelLevelIndicator() {
         toc={toc}
         backTo="/baja"
         backLabel="All Baja work"
-        tag="Baja GM-Electronics Research · Sensor Suite"
+        tag="Longhorn Baja Racing · Competition 1 · Sensor Research"
+        status="research"
         title="Fuel Level Indicator"
         icon={<IconFuel />}
         software={['KiCad', 'ESP32', 'Hall-Effect Sensing']}

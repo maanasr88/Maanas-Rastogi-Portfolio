@@ -308,6 +308,7 @@ main:focus { outline: none; }
 .in-progress-badge,
 .coming-soon-badge,
 .hiatus-badge,
+.research-badge,
 .nda-badge {
   display: inline-flex;
   align-items: center;
@@ -326,10 +327,12 @@ main:focus { outline: none; }
 .in-progress-badge { color: var(--signal); border-color: rgba(61, 220, 132, 0.35); background: var(--signal-wash); }
 .coming-soon-badge { color: var(--accent-ink); border-color: rgba(255, 122, 82, 0.35); background: var(--accent-wash); }
 .hiatus-badge { color: var(--ink-muted); border-color: var(--rule-strong); background: var(--panel-2); }
+.research-badge { color: var(--amber); border-color: rgba(255, 179, 71, 0.35); background: rgba(255, 179, 71, 0.08); }
 .nda-badge { color: var(--ink-muted); border-color: var(--rule-strong); background: var(--panel); }
 
 .in-progress-dot,
 .coming-soon-dot,
+.research-dot,
 .hiatus-dot {
   width: 6px;
   height: 6px;
