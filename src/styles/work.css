@@ -83,6 +83,8 @@
   transition: transform 0.8s var(--ease);
 }
 
+.tile-media picture { display: contents; }
+
 .tile:hover .tile-media img { transform: scale(1.035); }
 
 .tile-media::after {
@@ -329,9 +331,8 @@
 
 .baja-overview-tile { min-height: 460px; }
 .baja-overview-stack { display: grid; gap: var(--space-4); }
-/* The car-144 render sits on black: keep it whole and right of the tile text */
-.baja-comp2-media { background: #000; }
-.baja-comp2-media img { object-fit: contain; object-position: right center !important; }
+.tile-media .baja-comp2-img { object-position: right center; }
+@media (max-width: 760px) { .tile-media .baja-comp2-img { object-position: 40% 60%; } }
 
 /* Season folders: each competition's work sits in its own collapsible folder */
 .baja-seasons { display: grid; gap: var(--space-5); }
