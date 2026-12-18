@@ -6,22 +6,23 @@ import { IconRacing } from '../../components/Icons'
 import img from '../../img'
 import { bajaSubprojects } from '../../data/projects'
 import BajaSensorMap from '../../components/BajaSensorMap'
+import BajaSubGrid from '../../components/BajaSubGrid'
 
 const toc = [
   { id: 'overview',    label: 'Overview' },
-  { id: 'power',       label: 'Power & Dashboard' },
-  { id: 'coach',       label: 'Virtual Driving Coach' },
   { id: 'suite',       label: 'Sensor Suite Research' },
   { id: 'control',     label: 'Control Algorithms' },
   { id: 'leadership',  label: 'Leadership' },
 ]
 
 
+const comp1 = bajaSubprojects.filter(s => s.season === 'comp1')
+
 const specs = [
   { value: '10+',    label: 'Members Led' },
   { value: '7+',     label: 'Onboard Sensors' },
   { value: '<50 ms', label: 'Processing Delay' },
-  { value: '20 AWG', label: 'Power Distribution' },
+  { value: String(comp1.length), label: 'Research Projects' },
 ]
 
 
@@ -31,9 +32,10 @@ export default function BajaRacing() {
         toc={toc}
         backTo="/baja"
         backLabel="All Baja work"
-        tag="Longhorn Baja Racing · Aug 2025 – Present"
-        status="in-progress"
-        title="Racing Team Electronics Lead"
+        tag="Longhorn Baja Racing · Competition 1 · Aug – Sep"
+        status="research"
+        title="Competition 1: Electronics Research"
+        summary="The first-year car: researching, scoring and prototyping the sensor suite and control approach that the next car is built on."
         icon={<IconRacing />}
         heroImage={img('/images/baja-racing/competition/side-sunset.jpg')}
         heroStyle={{ backgroundPosition: 'center 62%' }}
@@ -45,38 +47,16 @@ export default function BajaRacing() {
             <h3>Overview</h3>
             <p>
               As Electronics Lead for Longhorn Baja Racing, I direct vehicle electrical integration for
-              the team's Baja SAE off-road competition car, covering everything from the power
-              distribution backbone to driver-assist electronics built on top of it.
+              the team's Baja SAE off-road competition car. For the first-year car, everything on the
+              electronics side was research: studying sensors and control approaches, scoring them
+              against the rulebook and our requirements, and prototyping on the bench. That research is
+              what <Link to="/team/baja-racing/competition-2">Competition 2</Link> turns into hardware.
             </p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal>
           <StatRow stats={specs} />
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <div id="power" className="project-section">
-            <h3>Power Distribution &amp; Dashboard</h3>
-            <p>
-              I designed the car's 20-gauge power distribution system, the wiring backbone that every
-              other onboard electronic subsystem draws from, along with custom dashboard hardware that
-              puts vehicle telemetry directly in front of the driver during competition runs.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <div id="coach" className="project-section">
-            <h3>Virtual Driving Coach</h3>
-            <p>
-              A significant part of the electronics scope is a virtual driving coach system that
-              interfaces with 7+ onboard sensors to give the driver real-time feedback during both
-              practice runs and competition. Pulling in that many independent sensor streams and fusing
-              them into something a driver can actually act on mid-run is the core engineering challenge
-              of the system.
-            </p>
-          </div>
         </ScrollReveal>
 
         <ScrollReveal>
@@ -90,22 +70,7 @@ export default function BajaRacing() {
               committing to vehicle hardware.
             </p>
             <BajaSensorMap />
-            <div className="baja-subprojects-grid">
-              {bajaSubprojects.map(s => (
-                <Link key={s.to} to={s.to} className="baja-sub-card">
-                  <div className="baja-sub-card-img-wrap">
-                    <img src={s.image} alt="" loading="lazy" className="baja-sub-card-img" style={s.imageStyle} />
-                  </div>
-                  <div className="baja-sub-card-body">
-                    <div className="baja-sub-card-title-row">
-                      <span className="baja-sub-card-title">{s.title}</span>
-                    </div>
-                    <p className="baja-sub-card-desc">{s.desc}</p>
-                    <span className="baja-sub-card-cta">View Research →</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <BajaSubGrid items={comp1} />
           </div>
         </ScrollReveal>
 

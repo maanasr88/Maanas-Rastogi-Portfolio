@@ -7,7 +7,7 @@ import { findProjectByPath, nextProject } from '../data/projects'
 // Case-study template. Every project page renders through this, so the layout is:
 // breadcrumb → title and summary → spec sheet → hero image → numbered sections with
 // an on-this-page index → next project.
-export default function DetailPage({ backTo, backLabel, tag, title, icon, heroImage, heroStyle, heroFit, software, roles, toc, status, children }) {
+export default function DetailPage({ summary, backTo, backLabel, tag, title, icon, heroImage, heroStyle, heroFit, software, roles, toc, status, children }) {
   const { pathname } = useLocation()
   const project = findProjectByPath(pathname)
   const next = nextProject(pathname)
@@ -25,7 +25,7 @@ export default function DetailPage({ backTo, backLabel, tag, title, icon, heroIm
           {!heroImage && icon && <div className="case-icon" aria-hidden="true">{icon}</div>}
           <h1 className="case-title">{title}</h1>
         </div>
-        {project?.summary && <p className="case-summary">{project.summary}</p>}
+        {(summary ?? project?.summary) && <p className="case-summary">{summary ?? project.summary}</p>}
       </header>
 
       <div className="wrap">

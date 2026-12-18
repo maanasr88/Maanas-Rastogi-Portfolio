@@ -14,6 +14,7 @@ import Ironlattice from './pages/projects/Ironlattice'
 import QuantumComputing from './pages/projects/QuantumComputing'
 import BanerjeeLab from './pages/projects/BanerjeeLab'
 import BajaRacing from './pages/projects/BajaRacing'
+import BajaCompetition2 from './pages/projects/BajaCompetition2'
 import FuelLevelIndicator from './pages/projects/baja/FuelLevelIndicator'
 import RpmSensor from './pages/projects/baja/RpmSensor'
 import EngineTemperatureSensing from './pages/projects/baja/EngineTemperatureSensing'
@@ -62,7 +63,8 @@ const ROUTES = [
   { path: '/experience/quantum-computing',              element: <QuantumComputing />,         title: 'Surface-Code Simulation for Modular Quantum Processors' },
   { path: '/experience/banerjee-lab',                   element: <BanerjeeLab />,              title: 'Thin Film Growth & FeFET Characterization · Banerjee Lab' },
   { path: '/team',                                      element: <Navigate to="/work" replace />, title: 'Work' },
-  { path: '/team/baja-racing',                          element: <BajaRacing />,               title: 'Longhorn Baja Racing · Electronics Lead' },
+  { path: '/team/baja-racing',                          element: <BajaRacing />,               title: 'Competition 1 · Longhorn Baja Racing' },
+  { path: '/team/baja-racing/competition-2',            element: <BajaCompetition2 />,         title: 'Competition 2 · Longhorn Baja Racing' },
   { path: '/team/baja-racing/fuel-level-indicator',      element: <FuelLevelIndicator />,       title: 'Fuel Level Indicator · Baja Sensor Suite' },
   { path: '/team/baja-racing/rpm-sensor',                element: <RpmSensor />,                title: 'RPM Sensor · Baja Sensor Suite' },
   { path: '/team/baja-racing/engine-temperature-sensing', element: <EngineTemperatureSensing />, title: 'Engine Temperature Sensing · Baja Sensor Suite' },
