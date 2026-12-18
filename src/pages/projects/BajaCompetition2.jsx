@@ -35,8 +35,8 @@ export default function BajaCompetition2() {
       title="Competition 2: A Data System for the Whole Car"
       summary="Now turning research into physical components: a CAN data system, a fused power distribution board and sensor boards at every corner of car 144."
       icon={<IconPower />}
-      heroImage={img('/images/baja-racing/car-144/car-fl-34.webp')}
-      heroFit="contain"
+      heroImage={img('/images/baja-racing/car-144/car-144-collage.webp')}
+      heroStyle={{ backgroundPosition: 'left center' }}
       software={['KiCad 10', 'Altium Designer', 'CAN Bus', 'Power Distribution', 'Harness Design', 'ESP32', 'PCB Design']}
       roles={['Electronics Lead']}
     >

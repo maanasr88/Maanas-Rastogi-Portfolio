@@ -40,8 +40,9 @@ const NEXT = [
 // Competition 2 overview tile
 const COMP2 = {
   to: '/team/baja-racing/competition-2',
-  image: img('/images/baja-racing/car-144/car-fl-34.webp'),
-  position: 'center 45%',
+  // Wide frame with the car on the right for desktop; the plain studio frame on phones
+  image: img('/images/baja-racing/car-144/car-144-wide.webp'),
+  imageNarrow: img('/images/baja-racing/car-144/car-144-studio.webp'),
 }
 
 const FACTS = [
@@ -107,8 +108,11 @@ export default function Baja() {
               </div>
             </Link>
             <Link to={COMP2.to} className="tile tile-lg baja-overview-tile">
-              <div className="tile-media baja-comp2-media">
-                <img src={COMP2.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: COMP2.position }} />
+              <div className="tile-media">
+                <picture>
+                  <source media="(max-width: 760px)" srcSet={COMP2.imageNarrow} />
+                  <img src={COMP2.image} alt="" loading="lazy" decoding="async" className="baja-comp2-img" />
+                </picture>
               </div>
               <span className="tile-des mono">Competition 2 · Oct – Mar</span>
               <div className="tile-body">
