@@ -180,7 +180,7 @@
   position: absolute;
   left: 50%;
   bottom: -320px;
-  width: min(1000px, 140vw);
+  width: min(1000px, calc(140vw / var(--page-zoom, 1)));
   height: 560px;
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(232, 67, 44, 0.32), rgba(255, 179, 71, 0.08) 60%, transparent);
@@ -348,4 +348,12 @@
 
 @media (max-width: 720px) {
   .nav-actions .btn-accent { padding-inline: 12px; }
+}
+
+/* Smallest phones: the brand, Contact and menu button all fit on one line */
+@media (max-width: 380px) {
+  .nav-brand { gap: var(--space-2); }
+  .nav-brand-name { font-size: var(--text-sm); }
+  .nav-actions .btn-accent svg { display: none; }
+  .nav-actions .btn-accent { padding-inline: 10px; }
 }

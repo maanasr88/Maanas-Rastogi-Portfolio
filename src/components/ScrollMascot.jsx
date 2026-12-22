@@ -27,7 +27,9 @@ function ScrollMascot({ className, children }) {
       frame = 0
       const max = document.documentElement.scrollHeight - window.innerHeight
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
-      const travel = window.innerWidth - el.offsetWidth - 32
+      // innerWidth is in screen pixels; the transform is in the page's zoomed pixels
+      const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1
+      const travel = window.innerWidth / zoom - el.offsetWidth - 32
       if (window.scrollY > lastY + 1) facing = 1
       else if (window.scrollY < lastY - 1) facing = -1
       lastY = window.scrollY
