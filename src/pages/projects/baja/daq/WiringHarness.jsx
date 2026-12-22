@@ -18,7 +18,8 @@ const toc = [
 const specs = [
   { value: '20 AWG', label: 'Every conductor' },
   { value: '4-wire', label: 'One cable per board' },
-  { value: '~1 m',   label: 'Max CAN stub' },
+  { value: '5 m',    label: 'CAN main line' },
+  { value: '1 m',    label: 'CAN branches' },
   { value: '60 Ω',   label: 'Bus check, power off' },
 ]
 
@@ -32,7 +33,7 @@ export default function WiringHarness() {
       status="in-progress"
       title="Wiring Harness"
       icon={<IconRacing />}
-      software={['Harness Design', 'Deutsch DT', 'CAN Bus', 'Molex Micro-Fit', 'Baja SAE Rules']}
+      software={['Harness Design', 'Deutsch DT', 'CAN Bus', 'SPICE', 'Molex Micro-Fit', 'Baja SAE Rules']}
       roles={['Electronics Lead', 'Harness Design']}
     >
       <ScrollReveal>
@@ -113,7 +114,8 @@ export default function WiringHarness() {
             A 120 &Omega; resistor sits at each end of the trunk, in a sealed DT plug. No sensor board has
             a fitted terminator, so pulling a board never leaves the bus unterminated. Classic CAN at
             500 kbit/s allows stubs of about 1 m, enough to reach from the frame to an upright across the
-            suspension. If the logger ends up at one end of the trunk instead of mid-bus, its on-board
+            suspension. I used SPICE to verify signal integrity across a 5 m main line with 1 m
+            branches before committing to the layout. If the logger ends up at one end of the trunk instead of mid-bus, its on-board
             120 &Omega; replaces that end plug.
           </p>
         </div>

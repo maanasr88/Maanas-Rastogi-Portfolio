@@ -17,7 +17,7 @@ const toc = [
 
 const specs = [
   { value: '10',       label: 'Fused Deutsch outputs' },
-  { value: '9–14.6 V', label: 'Input range' },
+  { value: '9–21 V', label: 'Input range' },
   { value: '10–13 A',  label: 'Board limit' },
   { value: '0.5 mA',   label: 'Current resolution' },
 ]
@@ -39,8 +39,8 @@ export default function PowerDistributionBoard() {
         <div id="overview" className="project-section">
           <h3>Overview</h3>
           <p>
-            The PDB takes one 12 V battery feed (9 to 14.6 V, covering lithium, LiFePO4 and lead-acid
-            packs) and splits it into ten individually fused outputs. Four are assigned (FRONT, REAR,
+            The PDB takes one battery feed anywhere from 9 to 21 V, so it isn&rsquo;t tied to one
+            battery chemistry, and splits it into ten individually fused outputs. Four are assigned (FRONT, REAR,
             LOGGER, DASH) and six are spares. Every outgoing connector is a Deutsch DT13-2P, so any spare
             can feed a future board, fan or light without a board revision. It is the power half of
             the <Link to="/team/baja-racing/data-system-architecture">data system architecture</Link>.
@@ -58,7 +58,7 @@ export default function PowerDistributionBoard() {
           <h3>Protect the Input Once, Then Fuse Every Output</h3>
           <ol>
             <li><strong>Input J1</strong> (DT13-2P). The main fuse and master switch sit in the harness at the battery, so the cable to the PDB is protected too.</li>
-            <li><strong>TVS D1</strong>, bidirectional, 18 V standoff. It sits ahead of the reverse-polarity stage, so it must be bidirectional: a one-way TVS would conduct straight through a backwards battery.</li>
+            <li><strong>Surge protection D1</strong>, a bidirectional TVS. It sits ahead of the reverse-polarity stage, so it must be bidirectional: a one-way TVS would conduct straight through a backwards battery.</li>
             <li><strong>Reverse-battery P-FET Q1</strong> with zener D2 and pull-down R1. Wired correctly, the body diode conducts first, the gate drops about 12 V below the source and the FET turns fully on. Wired backwards, it stays off. D2 keeps the gate inside its &plusmn;20 V rating.</li>
             <li><strong>5 m&Omega; Kelvin shunt R2 and INA226 U1.</strong> Separate sense traces from the shunt&rsquo;s inner pads (a net-tie footprint) keep copper resistance out of the measurement.</li>
             <li><strong>Bulk capacitance</strong>, 2 &times; 220 &micro;F + 2 &times; 10 &micro;F + 100 nF, absorbs inrush when a board is hot-plugged.</li>
@@ -113,7 +113,6 @@ export default function PowerDistributionBoard() {
           <DataTable
             columns={['Block', 'SMD build', 'THT build', 'Why it differs']}
             rows={[
-              { cells: ['Input TVS', 'SMCJ18CA (SMC)', '1.5KE18CA (axial)', 'Same 18 V clamp, leaded package'] },
               { cells: ['Reverse-battery FET', 'AOD4185 (DPAK)', 'IRF4905 (TO-220) + heatsink', 'TO-220 takes a clip-on heatsink, needed at 10 A+'] },
               { cells: ['Gate zener', 'BZT52C12 (SOD-123)', '1N4742A (DO-41)', 'Both 12 V'] },
               { cells: ['Shunt', '5 mΩ 1 W 2512, Kelvin', 'Ohmite 13FR005E, 5 mΩ 3 W axial', 'Axial needs a custom Kelvin footprint'] },
@@ -148,7 +147,6 @@ export default function PowerDistributionBoard() {
         <div id="open" className="project-section">
           <h3>Open Items</h3>
           <ol>
-            <li>If the battery is a 12 V lithium pack (12.6 V full), drop the TVS to a 15 V standoff (SMCJ15CA / 1.5KE15CA).</li>
             <li>Measure the logger and spare loads, then set final fuse ratings.</li>
             <li>Print the board at 1:1 and check the DT13-2P footprint against a real connector, including pin 1.</li>
             <li>Decide mounting-hole size: the drawing specifies 2.79 mm for thread-forming #4-20 screws; the board uses 3.5 mm.</li>

@@ -18,7 +18,7 @@ const toc = [
 const specs = [
   { value: '4',       label: 'One per upright' },
   { value: 'ESP32-C5', label: 'Microcontroller' },
-  { value: '±32 g',   label: 'Accelerometer range' },
+  { value: '6 g',     label: '6-axis IMU range' },
   { value: 'Rev C',   label: 'Board revision' },
 ]
 
@@ -39,8 +39,8 @@ export default function UprightCornerBoard() {
         <div id="overview" className="project-section">
           <h3>Overview</h3>
           <p>
-            Each of the four uprights carries a board with an ESP32-C5 module, a &plusmn;32 g
-            accelerometer and gyro, and connectors for two sensors mounted at the wheel: a Hall-effect
+            Each wheel gets a 4-layer board with an ESP32-C5 module, a 6-axis IMU measuring up to
+            6 g, and connectors for two sensors mounted at the wheel: a Hall-effect
             wheel-speed sensor and an MLX90614 infrared thermometer aimed at the brake rotor or tyre. It
             reports over CAN through one DT13-4P header that carries both power and data, as set out in
             the <Link to="/team/baja-racing/data-system-architecture">data system architecture</Link>.
@@ -109,7 +109,6 @@ export default function UprightCornerBoard() {
           <ul>
             <li>A teammate&rsquo;s review caught the CAN transceiver&rsquo;s supply passing through a diode (sagging to about 4.6 V) and an under-rated 0.5 A regulator for Wi-Fi bursts. Both were fixed by moving the transceiver ahead of the diode and changing to a 1 A module.</li>
             <li>In the assembly preview, six parts (FET, regulators, transceiver and others) were drawn rotated against their pads. Each was checked against its pin-1 mark and corrected, and the fab script now writes the corrections automatically.</li>
-            <li>The IMU went from &plusmn;320 g to &plusmn;32 g, same footprint, when only one of the higher-range part was in stock.</li>
           </ul>
         </div>
       </ScrollReveal>

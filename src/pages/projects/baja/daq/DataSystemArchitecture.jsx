@@ -34,7 +34,7 @@ export default function DataSystemArchitecture() {
       status="in-progress"
       title="Data System Architecture"
       icon={<IconCircuitBoard />}
-      software={['CAN Bus', 'System Architecture', 'Power Distribution', 'KiCad 10', 'Python (pcbnew API)', 'Baja SAE Rules']}
+      software={['CAN Bus', 'SPICE', 'System Architecture', 'Power Distribution', 'KiCad 10', 'Python (pcbnew API)', 'Baja SAE Rules']}
       roles={['Electronics Lead', 'System Architecture']}
     >
       <ScrollReveal>
@@ -82,7 +82,7 @@ export default function DataSystemArchitecture() {
           <ul>
             <li><strong>One connector standard.</strong> Every board-to-harness joint is a sealed Deutsch DT: 2-pin for power, 4-pin for power plus data, always pin 1 VBAT, 2 GND, 3 CAN_H, 4 CAN_L.</li>
             <li><strong>Fault isolation.</strong> A crushed cable at one corner trips that corner&rsquo;s fuse and drops that board only. The rest of the car keeps logging.</li>
-            <li><strong>Classic CAN at 500 kbit/s.</strong> Stubs up to about 1 m reach across the suspension. CAN FD&rsquo;s fast data phase would limit stubs to a few centimetres.</li>
+            <li><strong>Classic CAN at 500 kbit/s.</strong> Branches up to 1 m reach across the suspension; SPICE simulation verified signal integrity across a 5 m main line with 1 m branches. CAN FD&rsquo;s fast data phase would limit stubs to a few centimetres.</li>
             <li><strong>Termination in the harness.</strong> A 120 &Omega; plug at each end of the trunk, so pulling a board never leaves the bus unterminated.</li>
             <li><strong>Every board regulates locally.</strong> The PDB passes battery voltage straight through; each board makes its own 5 V and 3.3 V, so cable drop only costs margin.</li>
             <li><strong>Measured, not guessed.</strong> The PDB&rsquo;s current monitor reports bus voltage, current and power to the logger.</li>
@@ -153,7 +153,7 @@ export default function DataSystemArchitecture() {
               { cells: ['Rev 0.2–0.5', 'Daisy chain: CAN FD at 5 Mbit/s, power passed through every board, two M12 packs', 'First plan'] },
               { cells: ['Problem found', 'Stubs limited to centimetres; one failed board cuts power to everything downstream', 'Fault isolation'] },
               { cells: ['Trunk and stubs', 'Classic CAN at 500 kbit/s, one connector per board, separate fused feed each', '1 m stubs, ~$12 saved per upright'], strong: true },
-              { cells: ['Single-battery PDB', 'One 9–14.6 V input, ten 2-pin outputs; CAN joins power in the harness tees', 'Battery choice left open'] },
+              { cells: ['Single-battery PDB', 'One 9–21 V input, ten 2-pin outputs; CAN joins power in the harness tees', 'Battery choice left open'] },
               { cells: ['Two builds', 'SMD and THT version of every board', 'Team can assemble its own if needed'] },
             ]}
           />
@@ -181,7 +181,7 @@ export default function DataSystemArchitecture() {
         <div id="open" className="project-section">
           <h3>Open Items Before Ordering</h3>
           <ol>
-            <li>Battery choice; the PDB takes 9–14.6 V, so any common 12 V chemistry works.</li>
+            <li>Battery choice; the PDB takes 9–21 V, so any common 12 V chemistry works.</li>
             <li>Measure the logger and spare loads, then set final fuse ratings.</li>
             <li>Bench test the far upright at battery cutoff: at least 8 V at its connector.</li>
             <li>Scope the CAN bus at 500 kbit/s with all 11 nodes and both terminators fitted.</li>
