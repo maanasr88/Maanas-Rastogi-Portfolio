@@ -29,15 +29,16 @@ export default function About() {
           </p>
           <p>
             My work spans from atomic-scale device physics to physical hardware systems. At
-            IronLattice, I simulate ferroelectric memory architectures and 1-FeFET cells, while in the
-            cleanroom at UT&rsquo;s Microelectronics Research Center, I work on thin-film growth for
-            next-generation devices. On the digital side, I&rsquo;m taking a custom RISC-V accelerator
-            from RTL through physical layout and floorplanning.
+            IronLattice, I apply ferroelectric device physics and gate-stack scaling analysis to a
+            capacitor-free 1-FeFET memory, while in the cleanroom at UT&rsquo;s Microelectronics Research
+            Center, I process and characterize arsenic-doped Ge and SiGe thin films on the way to
+            ferroelectric devices. On the digital side, my independent study in CMOS and VLSI design
+            takes a custom RISC-V core from RTL through physical layout.
           </p>
           <p>
             Outside the lab, I lead the electronics team for Longhorn Baja Racing&mdash;designing custom
-            PCBs in Altium, building vehicle telemetry, and running hardware workshops for over a dozen
-            teammates. Previously, I led electronics and drivetrain integration for Longhorn
+            PCBs in KiCad and Altium, architecting the car&rsquo;s CAN bus and wiring harness, and running
+            hardware workshops for 10+ teammates. Previously, I led electronics and drivetrain integration for Longhorn
             Neurotech&rsquo;s motorized wheelchair project. Whether I&rsquo;m debugging a CAN bus in the
             pits or analyzing transistor failure modes, knowing how the silicon behaves makes me a
             better architect.
@@ -46,15 +47,19 @@ export default function About() {
           <dl className="about-facts">
             <div>
               <dt>Studying</dt>
-              <dd>Electrical &amp; Computer Engineering, UT Austin</dd>
+              <dd>B.S. Electrical &amp; Computer Engineering, UT Austin &bull; May 2028 &bull; GPA 3.7</dd>
             </div>
             <div>
-              <dt>Focus</dt>
-              <dd>Integrated Circuits &amp; Chip Design</dd>
+              <dt>Track</dt>
+              <dd>Integrated Circuits and Systems</dd>
+            </div>
+            <div>
+              <dt>Coursework</dt>
+              <dd>Digital Logic Design &bull; Circuit Theory &bull; Data Structures &bull; Solid State Devices &bull; Electromagnetism &bull; Embedded Systems &bull; Linear Systems and Signals</dd>
             </div>
             <div>
               <dt>Now</dt>
-              <dd>Device Modeling at IronLattice &bull; Thin-Film Research at UT MRC</dd>
+              <dd>Validation/Design Intern at IronLattice &bull; Thin-Film Research at UT MRC</dd>
             </div>
           </dl>
 

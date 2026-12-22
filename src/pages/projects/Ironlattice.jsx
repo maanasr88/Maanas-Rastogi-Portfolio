@@ -44,11 +44,18 @@ export default function Ironlattice() {
           <div id="overview" className="project-section">
             <h3>Overview</h3>
             <p>
-              As a Validation/Design Intern at Ironlattice, I build simulation pipelines that combine
-              continuum device physics, atomistic modeling and process/device simulation to
-              characterize ferroelectric memory devices. The work covers gate-stack parameter
-              extraction, device physics modeling and array-level SPICE behavior for Gator Memory, the
-              company&rsquo;s capacitor-free ferroelectric memory.
+              As a Validation/Design Intern at Ironlattice, I apply ferroelectric device physics to
+              Gator Memory, the company&rsquo;s capacitor-free 1-FeFET superlattice memory that stores
+              each bit as a polarization state, supporting a roadmap that includes 40 nm memory arrays.
+            </p>
+            <p>
+              I analyze equivalent oxide thickness, dielectric constants and interfacial capacitance to
+              assess gate-stack scaling for 4F² memory cells, drawing on my independent CMOS/VLSI study
+              in Verilog RTL and OpenROAD physical design. I&rsquo;m developing initial SPICE simulations
+              to explore the published specs of 10¹⁰ endurance cycles, 10 ns switching and 30+ analog
+              states, and I work across a multi-scale simulation flow: COMSOL for gate-stack
+              electrostatics and heat, QuantumATK for atomistic interfaces, and Synopsys TCAD for
+              process and device behavior.
             </p>
           </div>
         </ScrollReveal>
@@ -233,12 +240,12 @@ export default function Ironlattice() {
           <div id="pipeline" className="project-section">
             <h3>Simulation Pipeline</h3>
             <p>
-              The pipeline connects tools at three physical scales. COMSOL handles continuum device
-              physics and thermal and electrostatic behavior across the gate stack. QuantumATK runs
+              The simulation flow I work across connects tools at three physical scales. COMSOL handles
+              gate-stack electrostatics and heat. QuantumATK runs
               atomistic simulations where quantum-mechanical effects at material interfaces matter
               most. Synopsys TCAD ties process and device simulation together, and the extracted device
-              parameters feed array-level SPICE models, so cell behavior can be projected up to the
-              full array before any silicon is built.
+              parameters feed SPICE models, where I&rsquo;m building initial simulations of the
+              published cell specs so behavior can be projected toward the array.
             </p>
           </div>
         </ScrollReveal>

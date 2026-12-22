@@ -82,7 +82,7 @@ export default function BanerjeeLab() {
       title="Thin Film Growth, Dopant Phase Stabilization, and Device Characterization"
       heroImage={img('/images/banerjee-lab/wafer-characterization-cover.jpg')}
       heroStyle={{ backgroundPosition: 'center 38%' }}
-      software={['Atomic Layer Deposition', 'X-ray Diffraction', 'Probe-Station Electrical Characterization', 'Cleanroom Processing']}
+      software={['Atomic Layer Deposition', 'Rapid Thermal Annealing', 'X-ray Diffraction', 'Atomic Force Microscopy', 'Electrical Characterization', 'Cleanroom Processing']}
       roles={['Undergraduate Researcher']}
     >
       <ScrollReveal>
@@ -93,8 +93,15 @@ export default function BanerjeeLab() {
             Austin, led by Prof. Sanjay Banerjee, as an undergraduate researcher on a project proposed
             through the UT Microelectronics Research Center (UT-MRC): <em>Thin Film Growth, Dopant
             Phase Stabilization, and Device Characterization</em>. I'm working alongside graduate
-            researchers John Komoll and Luke Sloan on ferroelectric and high-k dielectric thin films,
-            with weekly cleanroom and characterization time booked through the MRC facility.
+            researchers John Komoll and Luke Sloan in the MRC&rsquo;s class 100/1000 cleanroom.
+          </p>
+          <p>
+            Right now I work on arsenic-doped germanium and silicon-germanium thin films, processed
+            with atomic layer deposition and rapid thermal annealing. I characterize them with X-ray
+            diffraction for crystal structure, atomic force microscopy for surface morphology, and
+            electrical testing, to relate processing conditions to film structure and electrical
+            behavior. That groundwork leads toward ferroelectric thin films on Ge/Si and the test
+            devices built on them.
           </p>
         </div>
       </ScrollReveal>
@@ -144,7 +151,7 @@ export default function BanerjeeLab() {
             </figure>
             <figure>
               <img src={img('/images/banerjee-lab/ald-savannah.jpg')} alt="ALD Cambridge NanoTech Savannah TM 200 system" loading="lazy" />
-              <figcaption><strong>ALD &mdash; Cambridge NanoTech Savannah&trade; 200</strong>Builds films one atomic layer at a time by alternating gas pulses &mdash; our main tool for growing the Yttrium-doped HfO&#8322; dielectric with atomic-scale thickness control.</figcaption>
+              <figcaption><strong>ALD &mdash; Cambridge NanoTech Savannah&trade; 200</strong>Builds films one atomic layer at a time by alternating gas pulses &mdash; one of the tools used for film processing, with atomic-scale thickness control.</figcaption>
             </figure>
             <figure>
               <img src={img('/images/banerjee-lab/ald-fiji.jpg')} alt="ALD Fiji system with remote plasma and ozone source" loading="lazy" />
@@ -212,14 +219,13 @@ export default function BanerjeeLab() {
         <div id="objectives" className="project-section">
           <h3>Research Objectives</h3>
           <p>
-            The project centers on Yttrium-doped HfO<sub>2</sub> and superlattice thin films, and on
-            getting those films to crystallize into the phase that actually makes them useful:
+            The work starts with doped group-IV films and builds toward ferroelectric devices:
           </p>
           <ul style={{ color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 1.9, fontSize: '0.95rem' }}>
-            <li>Investigate thin film deposition, composition engineering, and crystalline phase evolution in ferroelectric and high-k dielectric thin films, focusing on Yttrium-doped HfO<sub>2</sub> and superlattice structures.</li>
-            <li>Evaluate the role of Yttrium doping concentration and thermal annealing profiles in stabilizing the ferroelectric orthorhombic phase against the non-ferroelectric monoclinic/tetragonal phases.</li>
-            <li>Study interface engineering and thin film integration directly on Germanium (Ge) substrates, including surface pre-treatment, native oxide desorption/passivation, and interfacial capacitance minimization.</li>
-            <li>Fabricate and characterize test devices (MFM capacitors, metal-ferroelectric-insulator-semiconductor / MFIS stacks, and FeFET test structures on Ge/Si) to measure polarization switching, interface trap density, gate leakage, and endurance.</li>
+            <li><strong>Now:</strong> process arsenic-doped germanium and silicon-germanium thin films with atomic layer deposition and rapid thermal annealing.</li>
+            <li><strong>Now:</strong> characterize those films by X-ray diffraction (crystal structure), atomic force microscopy (surface morphology) and electrical testing, and relate processing conditions to film structure and electrical behavior.</li>
+            <li><strong>Next:</strong> grow ferroelectric thin films on Ge/Si, with interface engineering on the germanium surface.</li>
+            <li><strong>Planned:</strong> fabricate MFM capacitors, metal-ferroelectric-insulator-semiconductor (MFIS) stacks and FeFET test devices to evaluate polarization switching, interface trap density, gate leakage and endurance.</li>
           </ul>
         </div>
       </ScrollReveal>
@@ -234,11 +240,11 @@ export default function BanerjeeLab() {
           <DataTable
             columns={['Stage', 'Equipment / Method']}
             rows={[
-              { cells: ['Surface Preparation', 'Chemical cleaning of silicon and germanium substrates on wet chemical benches.'] },
-              { cells: ['Film Deposition', 'Atomic layer deposition for atomic-scale thickness and doping control of hafnium, zirconium, and yttrium oxides; physical vapor deposition sputtering for metal top/bottom electrodes.'] },
-              { cells: ['Thermal Treatment', 'Rapid thermal annealing under nitrogen or forming-gas ambients to promote crystallization.'] },
+              { cells: ['Surface Preparation', 'Chemical cleaning of silicon, germanium and silicon-germanium substrates on wet chemical benches.'] },
+              { cells: ['Film Processing', 'Atomic layer deposition for atomic-scale thickness control of the doped Ge and SiGe films, and later the ferroelectric layers; metal deposition for device electrodes.'] },
+              { cells: ['Thermal Treatment', 'Rapid thermal annealing to activate dopants and crystallize films.'] },
               { cells: ['Patterning', 'Photolithography mask aligners with reactive ion etching or lift-off to define test pads.'] },
-              { cells: ['Characterization', 'Ellipsometry for film thickness; X-ray diffraction and atomic force microscopy for structural/phase analysis; electrical probe stations with parameter analyzers for P-V hysteresis, C-V curves, and leakage current.'] },
+              { cells: ['Characterization', 'X-ray diffraction for crystal structure; atomic force microscopy for surface morphology; electrical testing on probe stations, extending to P-V hysteresis, C-V and leakage once ferroelectric devices are built.'] },
             ]}
           />
         </div>
@@ -253,8 +259,8 @@ export default function BanerjeeLab() {
             contamination-control review before any processing starts:
           </p>
           <ul style={{ color: 'var(--text-secondary)', paddingLeft: 20, lineHeight: 1.9, fontSize: '0.95rem' }}>
-            <li><strong>Substrates:</strong> Germanium wafers processed in cleanroom equipment, in compliance with facility contamination-control guidelines.</li>
-            <li><strong>Materials &amp; precursors:</strong> Deposition precursors and targets containing hafnium oxide, zirconium oxide, yttrium oxide, and related rare-earth dopants, alongside electrode materials including titanium nitride, tantalum nitride, tungsten, and aluminum.</li>
+            <li><strong>Films and substrates:</strong> arsenic-doped germanium and silicon-germanium films on Ge and Si wafers, processed in compliance with facility contamination-control guidelines.</li>
+            <li><strong>Ferroelectric stage:</strong> hafnium-oxide-based precursors and electrode metals such as titanium nitride, tantalum nitride, tungsten and aluminum.</li>
             <li><strong>Chemicals:</strong> Standard hydrofluoric acid, buffered oxide etch, hydrogen peroxide, and mild deoxygenated rinses for surface cleaning and native-oxide removal on germanium.</li>
           </ul>
         </div>
@@ -264,7 +270,7 @@ export default function BanerjeeLab() {
         <div id="directions" className="project-section">
           <h3>Directions I&rsquo;m Studying</h3>
           <p>
-            Alongside the Y:HfO<sub>2</sub> work, I&rsquo;m reading into the group&rsquo;s other growth and
+            Alongside the doped Ge/SiGe work, I&rsquo;m reading into the group&rsquo;s other growth and
             device directions to find where I can start contributing.
           </p>
           <ol className="reading-list" role="list">
@@ -289,12 +295,12 @@ export default function BanerjeeLab() {
         <div id="next" className="project-section">
           <h3>What&rsquo;s Next</h3>
           <p>
-            The project just started, with cleanroom time ramping up to 10–20 hours per week. My
-            first stretch of work is on the surface-preparation and deposition stages: getting
-            consistent native-oxide removal on the germanium substrates before film growth begins, and
-            building out the atomic layer deposition recipes for the Yttrium-doped HfO<sub>2</sub>{' '}
-            stack. Device-level characterization (polarization-voltage hysteresis, interface trap
-            density, endurance) is the goal once a stable, phase-controlled film process is in hand.
+            With cleanroom time at 10&ndash;20 hours per week, the current focus is building a
+            consistent processing and characterization loop for the arsenic-doped Ge and SiGe films:
+            ALD and RTA conditions in, XRD, AFM and electrical results out. Once that loop is
+            reliable, the work moves to ferroelectric films on Ge/Si and the planned MFM, MFIS and
+            FeFET test devices, measuring polarization switching, interface trap density, gate leakage
+            and endurance.
           </p>
         </div>
       </ScrollReveal>
