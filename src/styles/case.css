@@ -878,3 +878,8 @@ a.sensor-map-item:hover { background: var(--panel-2); }
 }
 
 .status-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Phones: the scroll mascot is fixed over the text column, so leave it out */
+@media (max-width: 640px) {
+  .scroll-mascot { display: none; }
+}

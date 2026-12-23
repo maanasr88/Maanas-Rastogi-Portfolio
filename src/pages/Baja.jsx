@@ -178,8 +178,10 @@ export default function Baja() {
                       <span className="mono baja-season-period">{season.period}</span>
                       <span className="baja-season-label">{season.label}</span>
                     </span>
-                    {season.badge && <StatusBadge status={season.badge.toLowerCase()} />}
-                    <span className="mono baja-season-count">{items.length} {items.length === 1 ? 'project' : 'projects'}</span>
+                    <span className="baja-season-meta">
+                      {season.badge && <StatusBadge status={season.badge.toLowerCase()} />}
+                      <span className="mono baja-season-count">{items.length} {items.length === 1 ? 'project' : 'projects'}</span>
+                    </span>
                     <span className="baja-season-chev" aria-hidden="true">▾</span>
                   </summary>
                   <p className="baja-season-blurb">{season.blurb}</p>

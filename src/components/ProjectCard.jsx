@@ -12,8 +12,9 @@ export default function ProjectCard({ project, size = 'md', headingLevel = 3, cl
 
   const trackGlow = e => {
     const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+    // percentages, so the glow stays under the pointer when the page is zoomed on big screens
+    e.currentTarget.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
+    e.currentTarget.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
   }
 
   return (

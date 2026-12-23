@@ -385,7 +385,6 @@
 @media (max-width: 760px) { .baja-sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) {
   .baja-sub-grid { grid-template-columns: 1fr; }
-  .work-grid .baja-sub-tile { min-height: 240px; padding-top: 0; }
 }
 
 .photo-gallery-wide { columns: 4 240px; }
@@ -424,6 +423,23 @@
 
 .tile-status { display: flex; gap: 6px; }
 
-@media (max-width: 640px) {
-  .work-grid .baja-sub-tile { padding-top: 0; min-height: 240px; }
+/* Phones: sub-project tiles keep the image above the text, like the other tiles */
+@media (max-width: 760px) {
+  .work-grid .baja-sub-tile { min-height: 0; padding-top: 30vw; }
+  .baja-sub-tile .tile-media { bottom: auto; height: 34vw; }
+  .baja-sub-tile .tile-media::after { background: linear-gradient(180deg, rgba(13, 14, 17, 0) 55%, var(--panel) 100%); }
+  .baja-sub-tile .tile-summary { display: -webkit-box; }
+}
+@media (max-width: 480px) {
+  .work-grid .baja-sub-tile { padding-top: 50vw; }
+  .baja-sub-tile .tile-media { height: 54vw; }
+}
+
+/* Phones: the season header wraps onto two lines instead of colliding */
+.baja-season-meta { display: inline-flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
+@media (max-width: 560px) {
+  .baja-season { padding-inline: var(--space-3); }
+  .baja-season-tab { flex-wrap: wrap; row-gap: var(--space-2); }
+  .baja-season-chev { order: 2; }
+  .baja-season-meta { order: 3; flex-basis: 100%; padding-left: calc(26px + var(--space-3)); }
 }
