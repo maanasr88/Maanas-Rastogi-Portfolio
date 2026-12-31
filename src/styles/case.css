@@ -707,6 +707,11 @@ a.sensor-map-item:hover { background: var(--panel-2); }
 
 .baja-sub-card:hover .baja-sub-card-img { transform: scale(1.03); }
 
+/* Diagrams drawn on a transparent background sit on the dark panel */
+.baja-sub-card-img-wrap.is-screen { background: radial-gradient(120% 90% at 50% 30%, #2a140e, #0d0e11 70%); }
+.baja-sub-card-img-wrap.is-screen .baja-sub-card-img { object-fit: cover; }
+.baja-sub-card:hover .baja-sub-card-img-wrap.is-screen .baja-sub-card-img { transform: scale(1.05); }
+
 .baja-sub-card-body { flex: 1; min-width: 0; }
 
 .baja-sub-card-title {
