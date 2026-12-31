@@ -187,7 +187,7 @@ export default function Baja() {
                   <p className="baja-season-blurb">{season.blurb}</p>
                   <div className="work-grid baja-sub-grid">
                     {items.map((s, i) => (
-                      <Link key={s.to} to={s.to} className="tile tile-sm baja-sub-tile">
+                      <Link key={s.to} to={s.to} className={`tile tile-sm baja-sub-tile${s.screen ? ' is-screen' : ''}`}>
                         <div className="tile-media">
                           <img src={s.image} alt="" loading="lazy" decoding="async" style={s.imageStyle} />
                         </div>
