@@ -18,10 +18,10 @@ const toc = [
 ]
 
 const specs = [
-  { value: '11',    label: 'CAN nodes on one bus' },
   { value: '500k',  label: 'CAN bit rate (bit/s)' },
-  { value: '10',    label: 'Fused power outputs' },
-  { value: '~16 W', label: 'Typical load at 12 V' },
+  { value: '1',     label: 'Plug standard: 12 V + CAN on a DT13-4P' },
+  { value: '12 V',  label: 'Regulated by the PDB, 5 A total' },
+  { value: '32',    label: 'Strain gauge bridges' },
 ]
 
 export default function DataSystemArchitecture() {
@@ -42,8 +42,9 @@ export default function DataSystemArchitecture() {
           <h3>Overview</h3>
           <p>
             The electrical architecture for the next car&rsquo;s data acquisition: how power and data
-            reach every board on the car. Power leaves a central power distribution board as a fused
-            star; data runs on one CAN trunk past every corner. This page covers the system as a whole.
+            reach every board on the car. The power distribution board regulates the battery to 12 V
+            and sends it out with the CAN bus on the same sealed connectors; data runs on one CAN trunk
+            past every corner. This page covers the system as a whole.
             Each board and the harness has its own page:
           </p>
           <ul>
@@ -56,11 +57,11 @@ export default function DataSystemArchitecture() {
               className="project-image-single"
               style={{ maxHeight: 'none', background: '#fff' }}
             />
-            <figcaption>System layout, front of car to the left. Orange: fused 12 V star from the PDB. Blue: CAN trunk. Not to scale.</figcaption>
+            <figcaption>System layout, front of car to the left, drawn for the rev C2 power plan with five strain nodes. Orange: fused 12 V star from the PDB. Blue: CAN trunk. Not to scale.</figcaption>
           </figure>
           <p className="project-subheading-note" style={{ marginTop: 16 }}>
-            Status, Dec 2026: every board has a complete KiCad schematic and layout with fabrication
-            files. None has been built or tested on the car yet.
+            Status, 31 Dec 2026: every board has a complete KiCad schematic and layout with fabrication
+            files and passes its checks with zero errors. None has been built or tested on the car yet.
           </p>
         </div>
       </ScrollReveal>
@@ -71,21 +72,22 @@ export default function DataSystemArchitecture() {
 
       <ScrollReveal>
         <div id="architecture" className="project-section">
-          <h3>Power Runs as a Fused Star, Data Runs as One Trunk</h3>
+          <h3>Rules Every Car Board Follows</h3>
           <p>
-            The system separates two jobs that early drafts had combined. <strong>Power</strong> leaves
-            the PDB on its own fuse for every board, so a short in one corner blows one fuse and nothing
-            else goes dark. <strong>Data</strong> travels on a single CAN bus: one twisted pair runs past
-            every corner, and each board taps in with a short stub. At each corner a tee in the harness
-            joins the two into one 4-wire Deutsch cable, so every board has exactly one connector.
+            <strong>Power</strong> leaves the PDB as a regulated 12 V on fused front and rear outputs.
+            <strong> Data</strong> travels on a single CAN bus: one twisted pair runs past every corner,
+            and each board taps in with a short stub. Power and CAN share one 4-wire Deutsch cable, so
+            every board has exactly one connector.
           </p>
           <ul>
-            <li><strong>One connector standard.</strong> Every board-to-harness joint is a sealed Deutsch DT: 2-pin for power, 4-pin for power plus data, always pin 1 VBAT, 2 GND, 3 CAN_H, 4 CAN_L.</li>
-            <li><strong>Fault isolation.</strong> A crushed cable at one corner trips that corner&rsquo;s fuse and drops that board only. The rest of the car keeps logging.</li>
+            <li><strong>One connector standard.</strong> 12 V and CAN share one sealed Deutsch DT13-4P: pin 1 +12 V, 2 GND, 3 CANH, 4 CANL. Only the battery input uses a 2-pin DT13-2P.</li>
+            <li><strong>CAN only.</strong> Every car board talks over classic CAN; the logger&rsquo;s LoRa radio to the pits is the one wireless exception.</li>
+            <li><strong>One microcontroller.</strong> Every board uses the ESP32-C5-WROOM-1-N16R8, so firmware, footprints and spares are shared.</li>
+            <li><strong>Shared power and CAN block.</strong> The newest boards copy the same input fuse, reverse-battery FET, 20 V surge clamp, 5 V module, 3.3 V regulator and TCAN1042 transceiver, with USB-C and BOOT/RESET for bench work.</li>
             <li><strong>Classic CAN at 500 kbit/s.</strong> Branches up to 1 m reach across the suspension; SPICE simulation verified signal integrity across a 5 m main line with 1 m branches. CAN FD&rsquo;s fast data phase would limit stubs to a few centimetres.</li>
-            <li><strong>Termination in the harness.</strong> A 120 &Omega; plug at each end of the trunk, so pulling a board never leaves the bus unterminated.</li>
-            <li><strong>Every board regulates locally.</strong> The PDB passes battery voltage straight through; each board makes its own 5 V and 3.3 V, so cable drop only costs margin.</li>
-            <li><strong>Measured, not guessed.</strong> The PDB&rsquo;s current monitor reports bus voltage, current and power to the logger.</li>
+            <li><strong>Termination at the two ends only.</strong> 120 &Omega; at each end of the trunk; every board has its terminator on a jumper that ships open.</li>
+            <li><strong>Every board regulates locally.</strong> Each board makes its own 5 V and 3.3 V from the 12 V feed, so cable drop only costs margin.</li>
+            <li><strong>Measured, not guessed.</strong> The PDB&rsquo;s current monitor reports battery voltage and current over CAN.</li>
           </ul>
         </div>
       </ScrollReveal>
@@ -96,11 +98,12 @@ export default function DataSystemArchitecture() {
           <DataTable
             columns={['Node', 'Count', 'What it does']}
             rows={[
-              { cells: ['Upright corner board', '4', 'Wheel speed, brake/tyre temperature and a 6-axis IMU at each corner'], strong: true },
-              { cells: ['Strain node', '5', 'One per corner plus one on the chassis near the CG: bridge ADCs on an ESP32-S3, about 1.6 W each'] },
-              { cells: ['Logger', '1', 'Central IMU and SD card (2–2.5 GB per 4-hour race); reads the PDB current monitor over I²C'] },
-              { cells: ['Powertrain board', '1', 'Planned for the engine bay; will reuse the upright’s interface blocks'] },
-              { cells: ['Steering-wheel dashboard', '—', 'Off the bus: own LiPo and a wireless link, so no cable crosses the steering column'] },
+              { cells: ['Upright corner board, rev C2', '4', 'Wheel speed, brake/tyre temperature and a 6-axis IMU at each corner'], strong: true },
+              { cells: ['Strain node, rev B', '4', 'Eight strain gauge bridges each on an ADS131M08: arms and chassis, 32 bridges in all'] },
+              { cells: ['Powertrain board, rev B', '1', 'Engine speed, CVT speed and temperature, fuel flow'] },
+              { cells: ['Power board (PDB), rev D1', '1', 'Regulated 12 V for the car; reports battery voltage and current'] },
+              { cells: ['Logger, rev A', '1', 'A teammate’s design: records all CAN data to microSD, with an IMU, GPS and a 915 MHz LoRa link to the pits'] },
+              { cells: ['Dashboard', '1', 'A donated 12 V CAN display; its current still needs measuring'] },
             ]}
           />
         </div>
@@ -110,8 +113,9 @@ export default function DataSystemArchitecture() {
         <div id="budget" className="project-section">
           <h3>Power Budget</h3>
           <p>
-            Each board draws roughly constant power because it regulates its own rails, so current rises
-            as the battery discharges and fuses are sized at cutoff voltage, not nominal.
+            This budget was worked out for the rev C2 plan, which had five strain nodes and passed battery
+            voltage straight through. With rev D1 regulating to 12 V, the loads sit behind a 5 A
+            converter instead, and the budget is to be redone once the new boards are measured.
           </p>
           <DataTable
             columns={['Load', 'Typical power']}
@@ -155,6 +159,8 @@ export default function DataSystemArchitecture() {
               { cells: ['Trunk and stubs', 'Classic CAN at 500 kbit/s, one connector per board, separate fused feed each', '1 m stubs, ~$12 saved per upright'], strong: true },
               { cells: ['Single-battery PDB', 'One 9–21 V input, ten 2-pin outputs; CAN joins power in the harness tees', 'Battery choice left open'] },
               { cells: ['Two builds', 'SMD and THT version of every board', 'Team can assemble its own if needed'] },
+              { cells: ['PDB rev D1', 'Battery regulated to 12 V; front and rear outputs carry 12 V and CAN together; its own ESP32-C5 reports over CAN', 'Takes an 18 V pack; one board less to read over I²C'], strong: true },
+              { cells: ['New sensing boards', 'Powertrain rev B and strain node rev B share one outline and power/CAN block', 'One proven layout reused'] },
             ]}
           />
         </div>
@@ -167,7 +173,7 @@ export default function DataSystemArchitecture() {
             columns={['Rule', 'Requirement (paraphrased)', 'How the design meets it']}
             rows={[
               { cells: ['B.10 intro', 'Brake light, reverse light and alarm work regardless of the kill switch', 'They stay on their own loop, never through the DAQ master switch'] },
-              { cells: ['B.10.1', 'Under 60 VDC; every power circuit protected', '12 V system; main fuse at the battery plus a fuse on every PDB output'] },
+              { cells: ['B.10.1', 'Under 60 VDC; every power circuit protected', '18 V battery, 12 V system; a 10 A fuse at the battery plus a fuse on every PDB output'] },
               { cells: ['B.10.1.1.3', 'Safety appliances get at least 11 V for the whole endurance event', 'If the DAQ battery can fall below 11 V, the brake loop gets its own battery'] },
               { cells: ['B.10.1.1.4–5', 'Lithium packs OEM-built in a rigid case, charged off the car', 'No team-built packs; the PDB has no charging path'] },
               { cells: ['B.10.2', 'Clean routing, no bare wire under screws, connectors keyed', 'Sealed, keyed Deutsch and Micro-Fit connectors; no screw terminals'] },
@@ -181,11 +187,11 @@ export default function DataSystemArchitecture() {
         <div id="open" className="project-section">
           <h3>Open Items Before Ordering</h3>
           <ol>
-            <li>Battery choice; the PDB takes 9–21 V, so any common 12 V chemistry works.</li>
-            <li>Measure the logger and spare loads, then set final fuse ratings.</li>
-            <li>Bench test the far upright at battery cutoff: at least 8 V at its connector.</li>
-            <li>Scope the CAN bus at 500 kbit/s with all 11 nodes and both terminators fitted.</li>
-            <li>Design the powertrain board, reusing the upright&rsquo;s interface blocks.</li>
+            <li>Check pin 1 on a real Deutsch DT13-4P; the manufacturer&rsquo;s two drawings disagree.</li>
+            <li>Settle which two boards end the CAN bus and carry the terminators.</li>
+            <li>Choose the CVT speed and fuel flow sensors, and get the arm tube sizes for the strain gauges.</li>
+            <li>Write firmware for the powertrain board, strain nodes, uprights and PDB, and add their messages to the logger.</li>
+            <li>Scope the CAN bus at 500 kbit/s with every node and both terminators fitted.</li>
             <li>Confirm the brake-light supply is separate from the DAQ battery if needed for the 11 V rule.</li>
           </ol>
         </div>

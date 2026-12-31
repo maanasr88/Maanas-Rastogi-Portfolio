@@ -40,12 +40,12 @@ export default function WiringHarness() {
         <div id="overview" className="project-section">
           <h3>Overview</h3>
           <p>
-            The harness carries two things around the car: a fused power feed from
-            the <Link to="/team/baja-racing/power-distribution-board">power distribution board</Link> to
-            every board, and one CAN trunk that runs past every corner. At each corner, a tee joins a
-            board&rsquo;s power feed and its CAN stub into one sealed 4-wire Deutsch cable, so
-            every <Link to="/team/baja-racing/upright-corner-board">upright board</Link> has exactly one
-            connector.
+            The harness carries two things around the car: regulated 12 V from
+            the <Link to="/team/baja-racing/power-distribution-board">power distribution board</Link> and
+            one CAN trunk that runs past every corner. Power and CAN travel together in sealed 4-wire
+            Deutsch cables, so every board, from
+            the <Link to="/team/baja-racing/upright-corner-board">uprights</Link> to
+            the <Link to="/team/baja-racing/strain-node">strain nodes</Link>, has exactly one connector.
           </p>
           <figure className="project-image-single-fig">
             <img
@@ -54,7 +54,7 @@ export default function WiringHarness() {
               className="project-image-single"
               style={{ maxHeight: 'none', background: '#fff' }}
             />
-            <figcaption>Harness layout. Orange: fused 12 V feeds. Blue: CAN trunk with stubs to each board. Not to scale.</figcaption>
+            <figcaption>Harness layout as drawn for the rev C2 PDB, with a fused feed per board. Rev D1 sends 12 V and CAN out together on fused front and rear outputs. Orange: 12 V. Blue: CAN trunk with stubs to each board. Not to scale.</figcaption>
           </figure>
         </div>
       </ScrollReveal>
@@ -70,11 +70,10 @@ export default function WiringHarness() {
             columns={['Joint', 'Connector', 'Pins']}
             rows={[
               { cells: ['Battery to PDB', 'Deutsch DT13-2P', '1 VBAT · 2 GND'] },
-              { cells: ['PDB outputs', 'Deutsch DT13-2P ×10', '1 VBAT · 2 GND'] },
-              { cells: ['Corner tee to board', 'Deutsch DT13-4P', '1 VBAT · 2 GND · 3 CAN_H · 4 CAN_L'], strong: true },
+              { cells: ['PDB front and rear outputs (rev D1)', 'Deutsch DT13-4P ×2, 3 A fuse each', '1 +12 V · 2 GND · 3 CAN_H · 4 CAN_L'] },
+              { cells: ['Harness to every board', 'Deutsch DT13-4P', '1 +12 V · 2 GND · 3 CAN_H · 4 CAN_L'], strong: true },
               { cells: ['Trunk ends', 'Sealed DT plug with 120 Ω', 'CAN_H to CAN_L'] },
               { cells: ['Sensors at the wheel', 'Molex Micro-Fit, locking', '3-pin Hall · 4-pin IR'] },
-              { cells: ['PDB to logger', 'Molex Micro-Fit 1×5', '+3V3 · GND · ALERT · SDA · SCL'] },
             ]}
             note="The live side always carries the socket plug (DT06), so an unplugged live end is shrouded."
           />
@@ -88,8 +87,8 @@ export default function WiringHarness() {
             <li><strong>Wire:</strong> 20 AWG for every conductor. Size 16 Deutsch contacts only take 16&ndash;20 AWG, so typical 22&ndash;24 AWG CAN cable won&rsquo;t crimp reliably.</li>
             <li><strong>CAN pair:</strong> twisted at about 30&ndash;40 turns per metre, with no more than 25 mm untwisted at any splice.</li>
             <li><strong>Tees:</strong> on the frame near each corner, so only the stub moves with the suspension. Solder-sleeve or crimp splices under adhesive-lined heat-shrink, clamped both sides; or a small DT tee so a damaged stub unplugs and swaps.</li>
-            <li><strong>Fuses:</strong> one per board, in the PDB. Each board&rsquo;s feed is a separate wire, so one short never takes down a neighbour.</li>
-            <li><strong>Battery lead:</strong> main fuse and DAQ master switch at the battery, ahead of the PDB cable.</li>
+            <li><strong>Fuses:</strong> a 3 A fuse on each PDB output (front and rear), and a resettable fuse at the input of every board.</li>
+            <li><strong>Battery lead:</strong> a 10 A fuse and the DAQ master switch at the battery, ahead of the PDB cable.</li>
           </ul>
         </div>
       </ScrollReveal>
@@ -111,12 +110,13 @@ export default function WiringHarness() {
         <div id="termination" className="project-section">
           <h3>CAN Termination Lives in the Harness</h3>
           <p>
-            A 120 &Omega; resistor sits at each end of the trunk, in a sealed DT plug. No sensor board has
-            a fitted terminator, so pulling a board never leaves the bus unterminated. Classic CAN at
+            A 120 &Omega; resistor sits at each end of the trunk only. Every board carries its own
+            terminator on a jumper that ships open, so only the two boards at the ends of the bus, or
+            sealed DT end plugs, terminate it. Classic CAN at
             500 kbit/s allows stubs of about 1 m, enough to reach from the frame to an upright across the
             suspension. I used SPICE to verify signal integrity across a 5 m main line with 1 m
-            branches before committing to the layout. If the logger ends up at one end of the trunk instead of mid-bus, its on-board
-            120 &Omega; replaces that end plug.
+            branches before committing to the layout. Which two points end the bus is still being
+            settled.
           </p>
         </div>
       </ScrollReveal>
@@ -126,9 +126,8 @@ export default function WiringHarness() {
           <h3>Bring-Up Checks</h3>
           <ol>
             <li>Power off: CAN_H to CAN_L reads about 60 &Omega; at any connector.</li>
-            <li>Each output LED on the PDB lights with its board unplugged.</li>
-            <li>VBAT at the farthest upright stays above 8 V with the battery at its cutoff and every board running.</li>
-            <li>Scope the bus at 500 kbit/s with all 11 nodes and both terminators fitted.</li>
+            <li>12 V reaches every connector with the PDB running and no firmware loaded.</li>
+            <li>Scope the bus at 500 kbit/s with every node and both terminators fitted.</li>
           </ol>
         </div>
       </ScrollReveal>
