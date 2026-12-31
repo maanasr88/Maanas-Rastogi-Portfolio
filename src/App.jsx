@@ -26,6 +26,8 @@ import NfcTracker from './pages/projects/baja/NfcTracker'
 import DataSystemArchitecture from './pages/projects/baja/daq/DataSystemArchitecture'
 import PowerDistributionBoard from './pages/projects/baja/daq/PowerDistributionBoard'
 import UprightCornerBoard from './pages/projects/baja/daq/UprightCornerBoard'
+import PowertrainBoard from './pages/projects/baja/daq/PowertrainBoard'
+import StrainNode from './pages/projects/baja/daq/StrainNode'
 import WiringHarness from './pages/projects/baja/daq/WiringHarness'
 import SteeringWheelDashboard from './pages/projects/baja/SteeringWheelDashboard'
 import Neurotech from './pages/projects/Neurotech'
@@ -77,6 +79,8 @@ const ROUTES = [
   { path: '/team/baja-racing/data-system-architecture',  element: <DataSystemArchitecture />,   title: 'Data System Architecture · Baja Competition 2' },
   { path: '/team/baja-racing/power-distribution-board',  element: <PowerDistributionBoard />,   title: 'Power Distribution Board · Baja Competition 2' },
   { path: '/team/baja-racing/upright-corner-board',      element: <UprightCornerBoard />,       title: 'Upright Corner Board · Baja Competition 2' },
+  { path: '/team/baja-racing/powertrain-board',          element: <PowertrainBoard />,          title: 'Powertrain Board · Baja Competition 2' },
+  { path: '/team/baja-racing/strain-node',               element: <StrainNode />,               title: 'Strain Node · Baja Competition 2' },
   { path: '/team/baja-racing/wiring-harness',            element: <WiringHarness />,            title: 'Wiring Harness · Baja Competition 2' },
   { path: '/team/baja-racing/daq-harness-pdb',           element: <Navigate to="/team/baja-racing/data-system-architecture" replace />, title: 'Data System Architecture · Baja Competition 2' },
   { path: '/team/neurotech',                            element: <Neurotech />,                title: 'Longhorn Neurotech · Electric Wheelchair' },

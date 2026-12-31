@@ -19,7 +19,7 @@ const specs = [
   { value: '4',       label: 'One per upright' },
   { value: 'ESP32-C5', label: 'Microcontroller' },
   { value: '6 g',     label: '6-axis IMU range' },
-  { value: 'Rev C',   label: 'Board revision' },
+  { value: 'Rev C2',  label: 'Board revision' },
 ]
 
 export default function UprightCornerBoard() {
@@ -45,6 +45,12 @@ export default function UprightCornerBoard() {
             reports over CAN through one DT13-4P header that carries both power and data, as set out in
             the <Link to="/team/baja-racing/data-system-architecture">data system architecture</Link>.
           </p>
+          <p>
+            The current revision, C2, is 108 &times; 36 mm on 4 layers, survives a full 18 V pack on
+            its input and passes every schematic and layout check. Four boards are ready to order with
+            the first batch.
+          </p>
+          <Render file="up_revC2_iso.jpg" caption="Upright rev C2 in 3D, with the Deutsch DT13-4P harness connector on the left end and the ESP32-C5 module on the right." alt="Upright board rev C2 in 3D, long and narrow with a grey Deutsch connector on one end" />
           <Render file="up_smt_labeled.jpg" caption="Upright rev C, SMD build. The Deutsch and Micro-Fit connectors show as bare holes because they have no 3D model." alt="Labeled top view of the surface-mount upright board with callouts for the harness connector, terminator jumper, protection, 5 V module, 3.3 V regulator, IR and Hall plugs, ESP32-C5, CAN transceiver, LEDs, input capacitor, IMU, buttons and USB-C" />
         </div>
       </ScrollReveal>
@@ -97,7 +103,9 @@ export default function UprightCornerBoard() {
             Rev B put the Hall sensor and IR can on the board itself, but the board mounts on the upright
             while the sensors must sit at the wheel. Rev C replaces them with locking Micro-Fit connectors
             (3-pin Hall, 4-pin IR) and recommends a sealed, threaded automotive gear-tooth sensor that
-            reads steel bolt heads directly, so no magnets are needed. Every value was also moved to common
+            reads steel bolt heads directly, so no magnets are needed. The pinouts match the powertrain
+            board: J3 Hall is 1 = 5 V, 2 = GND, 3 = signal, and J4 infrared is 1 = 3.3 V, 2 = GND,
+            3 = SDA, 4 = SCL. Every value was also moved to common
             stock values (100 &Omega;, 1 k, 10 k, 10 nF, 100 nF, 10 &micro;F) so spares are interchangeable.
           </p>
         </div>
@@ -121,7 +129,9 @@ export default function UprightCornerBoard() {
             rows={[
               { cells: ['A (inherited)', 'Altium design: ESP32 dev board, isolated transceiver, older IMU, XT30 power connectors', 'Classic ESP32 can’t join a CAN FD bus; XT30 isn’t sealed'] },
               { cells: ['B', 'New KiCad board: ESP32-C5 module with external antenna, TCAN1042, LSM6DSV IMU, 1 A 5 V module, 4 layers', 'Modern MCU, sealed connector plan, room on 84 × 36 mm'] },
-              { cells: ['C', 'One DT13-4P header, sensors moved to Micro-Fit plugs, standard values only, SMD and THT builds', 'Trunk-and-stub harness, sensors live at the wheel, easier spares and hand assembly'], strong: true },
+              { cells: ['C', 'One DT13-4P header, sensors moved to Micro-Fit plugs, standard values only, SMD and THT builds', 'Trunk-and-stub harness, sensors live at the wheel, easier spares and hand assembly'] },
+              { cells: ['C1', 'Not to be ordered', 'The Deutsch connector doesn’t fit the board'] },
+              { cells: ['C2', '108 × 36 mm, connector fit corrected, input rated for a full 18 V pack', 'Current revision, ready to order'], strong: true },
             ]}
           />
         </div>

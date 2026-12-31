@@ -8,18 +8,19 @@ import { Render, RenderPair } from './Render'
 
 const toc = [
   { id: 'overview', label: 'Overview' },
-  { id: 'path',     label: 'Signal Path' },
-  { id: 'numbers',  label: 'Key Numbers' },
-  { id: 'builds',   label: 'SMD vs THT' },
+  { id: 'revd1',    label: 'Rev D1 Design' },
+  { id: 'c2',       label: 'Rev C2: Fuse Star' },
+  { id: 'numbers',  label: 'Rev C2 Numbers' },
+  { id: 'builds',   label: 'Rev C2 SMD vs THT' },
   { id: 'footprint', label: 'Connector Footprint' },
   { id: 'open',     label: 'Open Items' },
 ]
 
 const specs = [
-  { value: '10',       label: 'Fused Deutsch outputs' },
-  { value: '9–21 V', label: 'Input range' },
-  { value: '10–13 A',  label: 'Board limit' },
-  { value: '0.5 mA',   label: 'Current resolution' },
+  { value: '9–21 V',  label: 'Battery input (18 V pack)' },
+  { value: '12 V',    label: 'Regulated output, 5 A total' },
+  { value: '3 A',     label: 'Fuse per output' },
+  { value: '100 × 100', label: 'mm, 2 layers' },
 ]
 
 export default function PowerDistributionBoard() {
@@ -32,20 +33,24 @@ export default function PowerDistributionBoard() {
       status="in-progress"
       title="Power Distribution Board"
       icon={<IconPower />}
-      software={['KiCad 10', 'INA226', 'Power Distribution', 'Reverse-Battery Protection', 'Deutsch DT', 'PCB Design']}
+      software={['KiCad 10', 'ESP32-C5', 'CAN Bus', 'INA226', 'DC-DC Conversion', 'Reverse-Battery Protection', 'Deutsch DT', 'PCB Design']}
       roles={['Electronics Lead', 'PCB Design']}
     >
       <ScrollReveal>
         <div id="overview" className="project-section">
           <h3>Overview</h3>
           <p>
-            The PDB takes one battery feed anywhere from 9 to 21 V, so it isn&rsquo;t tied to one
-            battery chemistry, and splits it into ten individually fused outputs. Four are assigned (FRONT, REAR,
-            LOGGER, DASH) and six are spares. Every outgoing connector is a Deutsch DT13-2P, so any spare
-            can feed a future board, fan or light without a board revision. It is the power half of
+            The PDB powers every board in the car&rsquo;s data system. The current design, rev D1, turns
+            the 18 V battery (anything from 9 to 21 V) into a regulated 12 V for the car, and its own
+            ESP32-C5 reports battery voltage and current over CAN. It is the power half of
             the <Link to="/team/baja-racing/data-system-architecture">data system architecture</Link>.
           </p>
-          <Render file="pdb_smd_labeled.jpg" caption="Surface-mount build. Red: power path, blue: measurement and data, orange: outputs, grey: mechanical. Click for full size." alt="Labeled top view of the surface-mount PDB with callouts for the 12 V input, TVS diode, reverse-battery FET, current monitor, bulk capacitors, logger link, VBAT copper, named and spare outputs, and mounting holes" />
+          <p>
+            Rev D1 replaces rev C2, a ten-output fuse star that passed battery voltage straight through.
+            Both are documented below. Rev D1 passes every schematic and layout check and is ready to
+            order; it has not been built or tested yet.
+          </p>
+          <Render file="pdb_revD1_iso.jpg" caption="PDB rev D1 in 3D: battery input and USB-C at left, the 12 V converter module in the middle, and the front and rear outputs. Connectors are drawn as simple blocks." alt="Power board rev D1 in 3D, square, with the converter module, fuse holders and grey Deutsch connector bodies" />
         </div>
       </ScrollReveal>
 
@@ -54,8 +59,37 @@ export default function PowerDistributionBoard() {
       </ScrollReveal>
 
       <ScrollReveal>
-        <div id="path" className="project-section">
-          <h3>Protect the Input Once, Then Fuse Every Output</h3>
+        <div id="revd1" className="project-section">
+          <h3>Rev D1: Regulated 12 V With Its Own CAN Node</h3>
+          <ul>
+            <li><strong>Battery in:</strong> a 2-pin Deutsch DT13-2P. A 10 A fuse goes in the battery wire, close to the battery.</li>
+            <li><strong>Protection:</strong> MOSFET reverse-battery protection and surge protection on the input, sized to survive a full 18 V pack.</li>
+            <li><strong>12 V conversion:</strong> a MEAN WELL RSDW60F-12 DC-DC module delivers 5 A in total, derated above 50 &deg;C air.</li>
+            <li><strong>Outputs:</strong> front and rear outputs on DT13-4P plugs carrying 12 V and CAN together, each behind a 3 A fuse, using the car-wide pinout 1 = +12 V, 2 = GND, 3 = CANH, 4 = CANL.</li>
+            <li><strong>Monitoring:</strong> an INA226 current sensor on a 10 m&Omega; shunt, read by the board&rsquo;s ESP32-C5 and sent over CAN.</li>
+            <li><strong>Fails safe:</strong> the board delivers 12 V even without firmware; the microcontroller only reports.</li>
+          </ul>
+          <DataTable
+            columns={['', 'Rev C2', 'Rev D1']}
+            rows={[
+              { cells: ['Output voltage', 'Battery voltage, passed through', 'Regulated 12 V'] },
+              { cells: ['Outputs', 'Ten DT13-2P, blade fuse each', 'Front and rear DT13-4P (12 V + CAN), 3 A fuse each'] },
+              { cells: ['Monitoring', 'INA226, read by the logger over I²C', 'INA226 on its own ESP32-C5, reported over CAN'] },
+              { cells: ['Board', '176 × 120 mm, 2 layers', '100 × 100 mm, 2 layers'], strong: true },
+            ]}
+          />
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <div id="c2" className="project-section">
+          <h3>Rev C2: Protect the Input Once, Then Fuse Every Output</h3>
+          <p>
+            The earlier design took one battery feed and split it into ten individually fused outputs.
+            Four were assigned (FRONT, REAR, LOGGER, DASH) and six were spares, every one on a Deutsch
+            DT13-2P.
+          </p>
+          <Render file="pdb_smd_labeled.jpg" caption="Rev C2, surface-mount build. Red: power path, blue: measurement and data, orange: outputs, grey: mechanical. Click for full size." alt="Labeled top view of the surface-mount rev C2 PDB with callouts for the 12 V input, TVS diode, reverse-battery FET, current monitor, bulk capacitors, logger link, VBAT copper, named and spare outputs, and mounting holes" />
           <ol>
             <li><strong>Input J1</strong> (DT13-2P). The main fuse and master switch sit in the harness at the battery, so the cable to the PDB is protected too.</li>
             <li><strong>Surge protection D1</strong>, a bidirectional TVS. It sits ahead of the reverse-polarity stage, so it must be bidirectional: a one-way TVS would conduct straight through a backwards battery.</li>
@@ -69,7 +103,7 @@ export default function PowerDistributionBoard() {
 
       <ScrollReveal>
         <div id="numbers" className="project-section">
-          <h3>Key Numbers</h3>
+          <h3>Rev C2 Key Numbers</h3>
           <DataTable
             columns={['Quantity', 'Value', 'Basis']}
             rows={[
@@ -99,7 +133,7 @@ export default function PowerDistributionBoard() {
 
       <ScrollReveal>
         <div id="builds" className="project-section">
-          <h3>Surface-Mount and Through-Hole Builds</h3>
+          <h3>Rev C2 Surface-Mount and Through-Hole Builds</h3>
           <p>
             Both builds share one schematic, one outline and one connector layout, so the harness plugs
             into either. The through-hole build swaps every power part for a leaded equivalent and keeps
@@ -147,9 +181,9 @@ export default function PowerDistributionBoard() {
         <div id="open" className="project-section">
           <h3>Open Items</h3>
           <ol>
-            <li>Measure the logger and spare loads, then set final fuse ratings.</li>
-            <li>Print the board at 1:1 and check the DT13-2P footprint against a real connector, including pin 1.</li>
-            <li>Decide mounting-hole size: the drawing specifies 2.79 mm for thread-forming #4-20 screws; the board uses 3.5 mm.</li>
+            <li>Order rev D1 with the first batch of boards.</li>
+            <li>Check pin 1 on a real Deutsch connector against the footprint; the manufacturer&rsquo;s two drawings disagree.</li>
+            <li>Write the firmware that reads the INA226 and reports battery voltage and current over CAN.</li>
           </ol>
         </div>
       </ScrollReveal>
